@@ -57,10 +57,9 @@ defmodule Blog.PostParser do
     end
   end
 
+  # A `slug` in the frontmatter wins, so a title can change without breaking its links.
   defp put_slug(metadata) do
-    slug = slugify(metadata.title)
-
-    Map.put(metadata, :slug, slug)
+    Map.put_new_lazy(metadata, :slug, fn -> slugify(metadata.title) end)
   end
 
   defp slugify(text) when is_binary(text) do

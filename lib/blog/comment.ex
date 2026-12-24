@@ -12,7 +12,8 @@ defmodule Blog.Comment do
     timestamps()
   end
 
-  @fields [:author, :email, :content, :post_id, :approved]
+  # `approved` is left out on purpose: attrs come straight from the public form.
+  @fields [:author, :email, :content, :post_id]
 
   def changeset(comment, attrs) do
     comment

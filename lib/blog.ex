@@ -80,6 +80,27 @@ defmodule Blog do
     Repo.all(query)
   end
 
+  @doc """
+  Collapses the language variants of an article into one `{post, translations}` entry,
+  keeping the order of `posts`. The English variant leads when there is one.
+  """
+  def group_translations(posts) do
+    variants =
+      posts
+      |> Enum.reject(&(&1.translation_key in [nil, ""]))
+      |> Enum.group_by(& &1.translation_key)
+
+    posts
+    |> Enum.uniq_by(fn post ->
+      if post.translation_key in [nil, ""], do: post.id, else: post.translation_key
+    end)
+    |> Enum.map(fn post ->
+      group = Map.get(variants, post.translation_key, [post])
+      lead = Enum.find(group, post, &(&1.language == "en"))
+      {lead, Enum.reject(group, &(&1.id == lead.id))}
+    end)
+  end
+
   def insert_post(params) do
     Post
     |> Repo.get_by(slug: params.slug)
@@ -135,7 +156,7 @@ defmodule Blog do
 
   def approve_comment(comment_id) do
     Repo.get!(Comment, comment_id)
-    |> Comment.changeset(%{approved: true})
+    |> Ecto.Changeset.change(approved: true)
     |> Repo.update()
   end
 

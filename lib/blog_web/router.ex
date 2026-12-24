@@ -23,6 +23,7 @@ defmodule BlogWeb.Router do
     post "/posts/:slug/comments", PageController, :create_comment
     get "/tags/:tag", PageController, :tag
 
+    get "/products", PageController, :products
     get "/about", PageController, :about
     get "/contact", PageController, :contact
 

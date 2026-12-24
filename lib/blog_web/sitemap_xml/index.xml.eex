@@ -5,6 +5,9 @@
     <loc><%= url(~p"/") %></loc>
   </url>
   <url>
+    <loc><%= url(~p"/products") %></loc>
+  </url>
+  <url>
     <loc><%= url(~p"/about") %></loc>
   </url>
   <url>
