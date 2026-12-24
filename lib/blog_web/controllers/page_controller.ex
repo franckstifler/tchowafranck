@@ -7,31 +7,20 @@ defmodule BlogWeb.PageController do
 
   def show(conn, %{"slug" => slug}) do
     case Blog.get_post_by_slug(slug) do
-      nil ->
-        conn
-        |> put_status(:not_found)
-        |> render(:not_found, page_title: "Article not found")
-
-      post ->
-        render_post(conn, post)
+      nil -> post_not_found(conn)
+      post -> render_post(conn, post, Blog.change_comment())
     end
   end
 
-  def create_comment(conn, %{"comment" => %{"post_id" => post_id} = comment_params}) do
-    case Blog.create_comment(comment_params) do
-      {:ok, _comment} ->
-        post = Blog.Repo.get!(Blog.Post, post_id)
-
-        conn
-        |> put_flash(:info, "Comment submitted successfully! It will be visible after approval.")
-        |> redirect(to: "/posts/#{post.slug}")
-
-      {:error, _changeset} ->
-        post = Blog.get_post_by_slug(Blog.Repo.get!(Blog.Post, post_id).slug)
-
-        conn
-        |> put_flash(:error, "Your comment was not sent. Fill in your name, email and comment.")
-        |> render_post(post)
+  def create_comment(conn, %{"slug" => slug, "comment" => params}) do
+    with %Blog.Post{} = post <- Blog.get_post_by_slug(slug),
+         {:ok, _comment} <- Blog.create_comment(Map.put(params, "post_id", post.id)) do
+      conn
+      |> put_flash(:info, BlogWeb.PageHTML.post_text(post.language).sent)
+      |> redirect(to: ~p"/posts/#{post.slug}" <> "#comments")
+    else
+      nil -> post_not_found(conn)
+      {:error, changeset} -> render_post(conn, Blog.get_post_by_slug(slug), changeset)
     end
   end
 
@@ -67,7 +56,13 @@ defmodule BlogWeb.PageController do
     )
   end
 
-  defp render_post(conn, post) do
+  defp post_not_found(conn) do
+    conn
+    |> put_status(:not_found)
+    |> render(:not_found, page_title: "Article not found")
+  end
+
+  defp render_post(conn, post, comment_changeset) do
     related_posts =
       case Blog.get_related_posts(post, 3) do
         [] -> Blog.get_latest_posts(3)
@@ -76,6 +71,7 @@ defmodule BlogWeb.PageController do
 
     render(conn, :show,
       post: post,
+      comment_form: Phoenix.Component.to_form(comment_changeset),
       related_posts: related_posts,
       translations: Blog.get_translations_for_post(post),
       page_title: post.title,

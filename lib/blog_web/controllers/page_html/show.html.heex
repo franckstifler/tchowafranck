@@ -18,38 +18,64 @@
     </div>
   </article>
 
-  <section class="comments">
-    <h2>Comments</h2>
+  <% text = post_text(@post.language) %>
+  <section id="comments" class="comments" lang={@post.language}>
+    <h2>{text.heading}</h2>
 
     <div :if={@flash["info"]} class="alert alert-info" role="status">{@flash["info"]}</div>
-    <div :if={@flash["error"]} class="alert alert-error" role="alert">{@flash["error"]}</div>
 
-    <p :if={@post.comments == []}>No comments yet. Be the first to comment!</p>
-    <div :for={comment <- @post.comments} class="comment">
-      <strong>{comment.author}</strong>
-      <time datetime={NaiveDateTime.to_iso8601(comment.inserted_at)}>
-        {format_date(comment.inserted_at)}
-      </time>
+    <p :if={@post.comments == []} class="comments-empty">{text.empty}</p>
+    <article :for={comment <- @post.comments} class="comment">
+      <header>
+        <strong>{comment.author}</strong>
+        <time datetime={NaiveDateTime.to_iso8601(comment.inserted_at)}>
+          {comment_date(comment.inserted_at, @post.language)}
+        </time>
+      </header>
       <p>{comment.content}</p>
-    </div>
+    </article>
 
-    <form class="comment-form" action={~p"/posts/#{@post.slug}/comments"} method="post">
-      <h3>Leave a comment</h3>
+    <form
+      class="comment-form"
+      action={~p"/posts/#{@post.slug}/comments" <> "#comment-form"}
+      method="post"
+      id="comment-form"
+    >
+      <h3>{text.form_heading}</h3>
+      <p>{text.note}</p>
+      <div :if={@comment_form.source.action} class="alert alert-error" role="alert">
+        {text.not_sent}
+      </div>
       <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
-      <input type="hidden" name="comment[post_id]" value={@post.id} />
-      <label>
-        Name <input type="text" name="comment[author]" autocomplete="name" required />
-      </label>
-      <label>
-        Email <input type="email" name="comment[email]" autocomplete="email" required />
-      </label>
-      <label>Comment <textarea name="comment[content]" rows="4" required></textarea></label>
-      <button type="submit">Send comment</button>
+      <div class="comment-form-row">
+        <.comment_field
+          field={@comment_form[:author]}
+          text={text}
+          autocomplete="name"
+          minlength="2"
+          maxlength="100"
+        />
+        <.comment_field
+          field={@comment_form[:email]}
+          text={text}
+          type="email"
+          autocomplete="email"
+        />
+      </div>
+      <.comment_field
+        field={@comment_form[:content]}
+        text={text}
+        type="textarea"
+        rows="5"
+        minlength="3"
+        maxlength="1000"
+      />
+      <button type="submit">{text.send}</button>
     </form>
   </section>
 
   <section class="related">
-    <h2>Related articles</h2>
+    <h2 lang={@post.language}>{text.related}</h2>
     <ul>
       <li :for={related <- @related_posts} lang={related.language}>
         <a href={~p"/posts/#{related.slug}"}>{related.title}</a>

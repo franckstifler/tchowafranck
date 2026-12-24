@@ -114,14 +114,37 @@ defmodule BlogWeb.PageControllerTest do
   end
 
   test "an invalid comment shows the article again with an error", %{conn: conn} do
-    post = insert_post!(slug: "commented")
+    insert_post!(slug: "commented")
 
     conn =
       post(conn, "/posts/commented/comments", %{
-        "comment" => %{"post_id" => post.id, "author" => "", "email" => "", "content" => ""}
+        "comment" => %{"author" => "Awa", "email" => "awa@example.com", "content" => "Hi"}
       })
 
-    assert html_response(conn, 200) =~ "Your comment was not sent"
+    html = html_response(conn, 200)
+    assert html =~ "Your comment was not sent"
+    assert html =~ "Write between 3 and 1000 characters."
+    refute html =~ "Write a valid email address."
+    assert html =~ ~s(value="awa@example.com")
+  end
+
+  test "a French article thanks the reader in French, by the comments", %{conn: conn} do
+    insert_post!(slug: "bonjour", language: "fr")
+
+    conn =
+      post(conn, "/posts/bonjour/comments", %{
+        "comment" => %{"author" => "Awa", "email" => "awa@example.com", "content" => "Merci !"}
+      })
+
+    assert redirected_to(conn) == "/posts/bonjour#comments"
+
+    assert conn |> get("/posts/bonjour") |> html_response(200) =~
+             "votre commentaire est bien arrivé"
+  end
+
+  test "commenting on an unknown article shows a not found page", %{conn: conn} do
+    conn = post(conn, "/posts/nope/comments", %{"comment" => %{"content" => "Hello"}})
+    assert html_response(conn, 404) =~ "Article not found"
   end
 
   test "a visitor cannot approve their own comment", %{conn: conn} do

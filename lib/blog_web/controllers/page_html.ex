@@ -90,6 +90,90 @@ defmodule BlogWeb.PageHTML do
 
   def products, do: @products
 
+  @doc "The words under an article, in the article's language."
+  def post_text("fr") do
+    %{
+      related: "Articles liés",
+      heading: "Commentaires",
+      empty: "Pas encore de commentaire. Le vôtre peut être le premier.",
+      form_heading: "Laisser un commentaire",
+      note: "Je lis chaque commentaire avant de le publier. Votre e-mail ne sera pas affiché.",
+      send: "Envoyer le commentaire",
+      sent: "Merci, votre commentaire est bien arrivé. Il sera visible une fois validé.",
+      not_sent: "Votre commentaire n'a pas été envoyé. Corrigez les champs indiqués.",
+      author: "Nom",
+      email: "E-mail",
+      content: "Commentaire",
+      author_error: "Écrivez votre nom, entre 2 et 100 caractères.",
+      email_error: "Écrivez une adresse e-mail valide.",
+      content_error: "Écrivez entre 3 et 1000 caractères."
+    }
+  end
+
+  def post_text(_) do
+    %{
+      related: "Related articles",
+      heading: "Comments",
+      empty: "No comments yet. Yours can be the first.",
+      form_heading: "Leave a comment",
+      note: "I read every comment before it appears. Your email will not be shown.",
+      send: "Send comment",
+      sent: "Thank you, your comment has arrived. It will appear once I approve it.",
+      not_sent: "Your comment was not sent. Correct the fields marked below.",
+      author: "Name",
+      email: "Email",
+      content: "Comment",
+      author_error: "Write your name, between 2 and 100 characters.",
+      email_error: "Write a valid email address.",
+      content_error: "Write between 3 and 1000 characters."
+    }
+  end
+
+  attr :field, Phoenix.HTML.FormField, required: true
+  attr :text, :map, required: true
+  attr :type, :string, default: "text"
+  attr :rest, :global, include: ~w(autocomplete minlength maxlength rows)
+
+  defp comment_field(assigns) do
+    field = assigns.field
+    invalid = field.form.source.action != nil and field.errors != []
+
+    assigns =
+      assign(assigns,
+        invalid: invalid,
+        error_id: invalid && "#{field.id}_error",
+        label: assigns.text[field.field],
+        error: assigns.text[:"#{field.field}_error"]
+      )
+
+    ~H"""
+    <div class="comment-field">
+      <label for={@field.id}>{@label}</label>
+      <textarea
+        :if={@type == "textarea"}
+        id={@field.id}
+        name={@field.name}
+        aria-invalid={@invalid && "true"}
+        aria-describedby={@error_id}
+        required
+        {@rest}
+      >{Phoenix.HTML.Form.normalize_value("textarea", @field.value)}</textarea>
+      <input
+        :if={@type != "textarea"}
+        type={@type}
+        id={@field.id}
+        name={@field.name}
+        value={@field.value}
+        aria-invalid={@invalid && "true"}
+        aria-describedby={@error_id}
+        required
+        {@rest}
+      />
+      <p :if={@invalid} id={@error_id} class="field-error">{@error}</p>
+    </div>
+    """
+  end
+
   @doc "Lists articles, each with links to its translations. Titles sit under the page's heading."
   attr :posts, :list, required: true, doc: "`{post, translations}` tuples"
 
@@ -116,6 +200,9 @@ defmodule BlogWeb.PageHTML do
     |> Timex.diff(date, :days)
     |> format_to_text(date)
   end
+
+  def comment_date(date, "fr"), do: Timex.lformat!(date, "{D} {Mfull} {YYYY}", "fr")
+  def comment_date(date, _), do: format_date(date)
 
   defp format_to_text(days, _) when days == 0, do: "Today"
   defp format_to_text(days, _) when days == 1, do: "Yesterday"

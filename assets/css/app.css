@@ -245,18 +245,35 @@ time { color: var(--soft); font-size: 15px; }
 
 .comments h2, .related h2 { margin-bottom: 16px; color: var(--plum); font-size: 24px; }
 
-.comment { padding: 16px 0; border-top: 1px solid var(--rule); }
+.comments { scroll-margin-top: 16px; }
+
+.comments-empty { color: var(--soft); }
+
+.comment { padding: 18px 0; border-top: 1px solid var(--rule); }
+
+.comment header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; }
+
+.comment strong { color: var(--plum); font-size: 17px; }
+
+.comment time { color: var(--soft); font-size: 15px; }
+
+.comment p { white-space: pre-line; overflow-wrap: break-word; line-height: 1.6; }
 
 .comment-form { margin-top: 28px; padding: 24px; border-radius: 10px; background: var(--plum-tint); }
 
-.comment-form h3 { margin-bottom: 14px; font-size: 19px; }
+.comment-form h3 { margin-bottom: 4px; font-size: 19px; }
 
-.comment-form label { display: block; margin-bottom: 14px; font-weight: 500; }
+.comment-form > p { margin-bottom: 18px; color: var(--soft); font-size: 16px; }
 
-.comment-form input, .comment-form textarea {
+.comment-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+
+.comment-field { margin-bottom: 16px; }
+
+.comment-field label { display: block; margin-bottom: 4px; font-weight: 500; }
+
+.comment-field input, .comment-field textarea {
   display: block;
   width: 100%;
-  margin-top: 4px;
   padding: 10px 12px;
   border: 1px solid #8f7b97;
   border-radius: 6px;
@@ -265,7 +282,11 @@ time { color: var(--soft); font-size: 15px; }
   font: inherit;
 }
 
-.comment-form textarea { min-height: 120px; resize: vertical; }
+.comment-field textarea { min-height: 130px; resize: vertical; }
+
+.comment-field [aria-invalid] { border: 2px solid #991b1b; }
+
+.field-error { margin-top: 4px; color: #991b1b; font-size: 15px; }
 
 .comment-form button {
   padding: 10px 20px;

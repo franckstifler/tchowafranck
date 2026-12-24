@@ -135,6 +135,8 @@ defmodule Blog do
     Repo.all(from t in Tag, where: t.name in ^names)
   end
 
+  def change_comment(params \\ %{}), do: Comment.changeset(%Comment{}, params)
+
   def create_comment(params) do
     %Comment{}
     |> Comment.changeset(params)
@@ -167,6 +169,7 @@ defmodule Blog do
       from p in Post,
         join: t in assoc(p, :tags),
         where: t.name in ^tag_names and p.id != ^post.id and p.published == true,
+        where: p.language == ^post.language,
         preload: [:tags],
         group_by: p.id,
         order_by: [desc: fragment("COUNT(*)"), desc: :published_date],
