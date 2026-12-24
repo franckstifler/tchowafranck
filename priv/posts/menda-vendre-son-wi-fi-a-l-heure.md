@@ -19,6 +19,25 @@ Bonjour à tous,
 
 Vendre du Wi-Fi avec des tickets en papier, ça marche. Mais il faut quelqu'un pour les vendre, et quelqu'un pour compter. Le faire correctement demande un serveur, un compte de paiement, une page de connexion et un routeur bien configuré. C'est beaucoup pour le propriétaire d'un petit bar.
 
+## Ce que fait MeNda
+
+**Pour le client**
+
+- Choisir un pass sur son téléphone, payer par Mobile Money et recevoir un code.
+- Revenir avec le même appareil sans retaper le code.
+- Voir sur une page de suivi quand le pass se termine et combien de données il reste.
+
+**Pour le propriétaire**
+
+- Fixer les prix, les durées, les vitesses et les limites de données.
+- Imprimer un lot de codes à vendre en espèces.
+- Laisser des revendeurs vendre des codes à partir d'un solde prépayé, avec une commission sur chaque vente.
+- Voir qui est connecté en ce moment, et couper une session si nécessaire.
+- Recevoir un e-mail quand un routeur est hors ligne.
+- Recevoir l'argent des ventes en ligne sur un numéro Mobile Money, avec un versement automatique chaque matin.
+
+Quelqu'un a déjà payé un pass avec son propre argent. Pour moi, cela vaut plus que n'importe quelle démonstration.
+
 ## Arrêter de donner des ordres au routeur
 
 La première version de MeNda servait un seul opérateur et un seul routeur MikroTik. À chaque code vendu, MeNda se connectait au routeur pour y créer un utilisateur.
@@ -29,13 +48,54 @@ J'ai donc inversé les rôles. Aujourd'hui, c'est le routeur qui pose la questio
 
 J'ai pu supprimer la connexion au routeur, la file d'attente et l'outil de réparation. Cela a aussi ouvert la porte à d'autres marques. MikroTik est pris en charge aujourd'hui, TP-Link Omada et Ubiquiti UniFi sont en bêta.
 
+## Ce qui se passe quand vous tapez un code
+
+FreeRADIUS parle le protocole avec le routeur. La décision, elle, est prise en Elixir. La voici, un peu simplifiée :
+
+```elixir
+def authorize(request) do
+  with {:ok, router} <- router_for(request.nas_ip),
+       {:ok, code} <- find_code(router, request.username),
+       :ok <- allowed?(code),
+       :ok <- not_in_use(router, code, request.device) do
+    {:accept, speed_and_time_left(router, code)}
+  else
+    {:error, reason} -> {:reject, reason}
+  end
+end
+```
+
+Chaque ligne peut dire non, et chaque refus a sa raison : routeur inconnu, code inconnu, code expiré, données épuisées, code déjà utilisé sur un autre appareil. La page de connexion peut donc expliquer le problème, au lieu de dire seulement « code invalide ».
+
+Le code est cherché uniquement parmi ceux du propriétaire du routeur. Un code acheté ailleurs n'est pas refusé par une règle spéciale. Il n'existe tout simplement pas à cet endroit.
+
+Un détail est facile à rater. Quand faut-il démarrer le compteur d'un pass d'une heure ? Pas à la vente, car le client se connectera peut-être demain. Pas non plus quand le routeur pose sa question, car FreeRADIUS vérifie le mot de passe après la réponse de MeNda, et la connexion peut encore échouer. Le compteur démarre au premier message qui confirme que la session est vraiment ouverte.
+
 ## Les décisions qui ont compté
 
 **C'est le routeur qui appelle.** Chaque routeur ouvre un tunnel WireGuard vers MeNda. Le propriétaire n'a besoin ni d'adresse publique, ni d'intervention de son fournisseur d'accès.
 
-**Deux propriétaires ne se mélangent jamais.** Chaque donnée appartient à un opérateur, et la base de données refuse elle-même un lien entre les données de deux opérateurs. Un code acheté chez l'un n'ouvre pas le Wi-Fi de l'autre.
+**Deux propriétaires ne se mélangent jamais.** Chaque donnée appartient à un opérateur, et la base de données refuse elle-même un lien entre les données de deux opérateurs. Avec Ash, il suffit d'une option sur chaque référence :
 
-**Un paiement inconnu n'est pas un paiement échoué.** Quand le service de paiement ne répond pas, MeNda ne devine pas. Il redemande, puis montre le cas à une personne si rien ne devient clair.
+```elixir
+references do
+  reference :plan, match_with: [operator_id: :operator_id]
+  reference :batch, match_with: [operator_id: :operator_id]
+end
+```
+
+Un code imprimé ne peut être lié qu'à une offre du même opérateur. Si je fais une erreur dans le code un jour, PostgreSQL l'arrêtera.
+
+**Un paiement inconnu n'est pas un paiement échoué.** La confirmation du service de paiement peut arriver en retard, ou ne jamais arriver. MeNda pose donc aussi la question lui-même, en attendant un peu plus à chaque fois :
+
+```elixir
+# Secondes avant chaque question, environ dix minutes en tout
+@delays [10, 20, 40, 80, 160, 290]
+```
+
+Ensuite, le paiement est marqué « sans réponse », ce qui n'est pas la même chose que « refusé ». Si la confirmation arrive plus tard, le client reçoit quand même son code.
+
+**Un solde ne peut pas être versé deux fois.** Avant de payer un propriétaire, MeNda pose un verrou dans PostgreSQL pour ce propriétaire. Deux clics sur « Retirer maintenant » ouvrent un seul versement, pas deux.
 
 **Suspendre un propriétaire ne punit pas ses clients.** Les ventes s'arrêtent, mais ceux qui ont déjà payé restent connectés.
 

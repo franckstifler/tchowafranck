@@ -22,6 +22,18 @@ A paper must cover what was taught, and nothing that was not. The points must ad
 
 Teachers do this for several classes, several times a year, often late in the evening.
 
+## What it does
+
+- **Choose the lessons.** ProfKam ticks the ones done in class and not yet examined, and the teacher corrects the list.
+- **Compare three proposals,** with the exercises, lessons and points of each one.
+- **Print** the paper and its marking guide as PDF files.
+- **Change the paper:** edit a question, replace an exercise or adjust the points.
+- **Make a version B** for the neighbour's table, with the same structure and the same points.
+- **Prepare a make-up paper** for pupils who were absent, without repeating the exercises of the first one.
+- **Write a quick test** on one or two lessons, marked out of 5 or 10.
+
+Some of these will depend on the plan the teacher chooses.
+
 ## A bank of exercises, not a chatbot
 
 ProfKam does not ask an AI to write a paper when the teacher clicks. It chooses exercises from a bank that already exists, where each one is linked to a lesson and comes with its answer and its points.
@@ -30,11 +42,29 @@ Many exercises have values that change, such as names, numbers or lists. The sam
 
 ## Decisions that mattered
 
-**The same draw always gives the same paper.** Every choice starts from a stored number called a seed. If a teacher comes back later, ProfKam can rebuild the identical paper.
+**The same draw always gives the same paper.** Every random choice starts from a stored number called a seed. Erlang has what we need: a generator that receives its state and gives back the next one.
 
-**The points are exact.** Points are shared in quarter-point steps, and the total is always the total. It sounds obvious until you round five numbers.
+```elixir
+state = :rand.seed_s(:exsss, {42, 0, 0})
+{first, state} = :rand.uniform_s(20, state)
+{second, _state} = :rand.uniform_s(20, state)
 
-**Exercises are data, never code.** Exercises contain small formulas, and running them as Elixir code would be dangerous. ProfKam has its own small language that can calculate and do nothing else.
+{first, second}
+# {20, 14}, today and tomorrow
+```
+
+There is no hidden state somewhere in the process. With the same exercise and the same seed, ProfKam finds the same values again, and the marking guide always matches the paper.
+
+**The points are exact.** Take six equal questions worth 5 points in total. Each one should get 0.83, which no teacher writes on a paper. Rounded to the nearest quarter, each gets 0.75, and the total falls to 4.5. So ProfKam counts in quarters, which are whole numbers, and gives what is missing to the biggest question, or to the first one if they are equal:
+
+```elixir
+Points.share([1, 1, 1, 1, 1, 1], 5)
+# [1.25, 0.75, 0.75, 0.75, 0.75, 0.75]
+```
+
+The total is 5 again. The teacher can still change the points by hand.
+
+**Exercises are data, never code.** Exercises contain small formulas, such as "the speed multiplied by the time". The easy way in Elixir is `Code.eval_string`, but then a line in an exercise could do anything on the server. ProfKam has its own small language with numbers, text, comparisons and about twenty functions. It cannot open a file or call another module, because those words do not exist in it. Numbers and depth are limited too, so a bad formula gives an error and does not block the machine.
 
 **The page matters.** Papers are laid out with Typst, a modern typesetting tool, so formulas, tables and figures print cleanly.
 
@@ -44,4 +74,8 @@ Many exercises have values that change, such as names, numbers or lists. The sam
 
 Producing a correct PDF is not enough. Before opening, papers have to be solved by teachers of each subject without looking at the answers, then tried with real classes to check that the time is realistic.
 
-ProfKam is built with Elixir, Ash, Phoenix LiveView, Typst and PostgreSQL. If you teach in Cameroon and would like to try it early, [write to me](/contact).
+ProfKam is built with Elixir, Ash, Phoenix LiveView, Typst and PostgreSQL.
+
+## I am looking for teachers
+
+If you teach in a secondary school in Cameroon, I would like to hear from you, whatever your subject. You could try ProfKam before it opens, solve a few papers, and tell me what a real teacher would never accept. [Write to me](/contact) with your subject and your classes.

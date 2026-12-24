@@ -22,6 +22,18 @@ Many businesses here run on a notebook. The notebook is cheap, it never crashes,
 
 Nkapio replaces it with one place for appointments, sales, invoices, stock, staff and accounting. It works in the browser of a phone, so there is nothing to install.
 
+## What it does
+
+- **Appointments:** a calendar, online booking, reminders and deposits.
+- **Sales:** quotes, invoices, promotions, gift cards, subscriptions and returns.
+- **The till:** opening, closing, and the difference between the count and the sales at the end of the day.
+- **Stock:** suppliers, orders, stock counts, transfers, batches and expiry dates.
+- **Staff:** working time, leave, commissions, loans and payroll.
+- **Accounts:** banking, reports, and full accounting for those who need it.
+- **Clinics:** patient files, consultations and laboratory work.
+
+Nobody sees all of this. That is the point of the next section.
+
 ## One product, many trades
 
 The hard part is that no two notebooks look the same. A salon needs bookings and deposits. A drinks depot counts crates and empty bottles. A pharmacy follows batches and expiry dates. A clinic keeps patient records.
@@ -32,9 +44,33 @@ So Nkapio has one core that every business shares: customers, sales, payments, s
 
 ## Decisions that mattered
 
-**Each business has its own space in the database.** Nkapio uses one PostgreSQL schema per business. A forgotten filter in a query should never show one company's invoices to another.
+**Each business has its own space in the database.** Nkapio uses one PostgreSQL schema per business. A forgotten filter in a query should never show one company's invoices to another. When a business signs up, Ash creates its schema:
 
-**The accounts are double-entry.** Sales, payments and expenses go through a ledger that follows SYSCOHADA, the accounting system used in our region. It is more work than adding up a column, but the numbers can be explained afterwards.
+```elixir
+postgres do
+  table "companies"
+  repo Mc.Repo
+
+  manage_tenant do
+    template [:slug]
+  end
+end
+```
+
+The price is paid at each deployment, because a change to the tables must be applied to every business, one schema after the other.
+
+**A feature is a setting, not a condition in the code.** At sign-up, the business chooses its trade, and Nkapio switches on the right features. To know what a business can use, we start from the defaults, then add its plan, then its exceptions:
+
+```elixir
+defaults()
+|> Map.merge(plan_features(business))
+|> Map.merge(exceptions(business))
+|> switch_off_children_of_disabled_features()
+```
+
+The last line looks small, but it matters. If stock is off, then batches and barcodes are off too, whatever their own setting says. Without it, we would see buttons that lead to pages which do not exist for that business.
+
+**The accounts are double-entry.** When accounting is switched on, sales, payments and expenses go through a ledger that follows SYSCOHADA, the accounting system used in our region. Each entry remembers its source, for example "this invoice, when it was paid". If the same event is sent twice, the entry is updated instead of counted twice. This lets us rebuild the books from the beginning without fear.
 
 **We rewrote it piece by piece.** Nkapio started as a Phoenix and Vue.js application. Customers were already using it, so we moved to LiveView and Ash gradually while they kept working.
 
