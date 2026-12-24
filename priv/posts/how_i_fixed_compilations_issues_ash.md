@@ -3,7 +3,7 @@ title: How I fixed the compilation issues in my Ash project
 slug: how-i-fixed-my-compilations-issues-in-my-ash-project
 published: true
 published_date: 2025-11-20 12:00:00
-blurb: Find and solve compilation issues
+blurb: Changing one LiveView file recompiled all my Ash domains. Here is how I found the hidden dependencies and brought the compile time down.
 language: en
 tags: elixir, ash, compilation
 -----

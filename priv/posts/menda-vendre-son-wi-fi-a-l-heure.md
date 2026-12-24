@@ -13,7 +13,7 @@ Bonjour à tous,
 
 [MeNda](https://mendawifi.com) permet à ceux qui ont une connexion internet de vendre des pass Wi-Fi autour d'eux. Un bar, une mini-cité ou quelqu'un qui a Starlink dans un quartier fixe ses prix. Le client choisit un pass sur son téléphone et reçoit un code. Les codes peuvent aussi être imprimés et vendus en espèces.
 
-![La bannière de MeNda avec un pass Wi-Fi d'une journée](/images/products/menda.jpg)
+![La bannière de MeNda avec un pass Wi-Fi d'une journée](/images/products/menda.jpg){:width="960" height="504" fetchpriority="high"}
 
 ## Le problème
 

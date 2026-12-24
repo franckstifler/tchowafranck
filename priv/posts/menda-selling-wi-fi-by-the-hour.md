@@ -12,7 +12,7 @@ Hi all,
 
 [MeNda](https://mendawifi.com) lets people who have an internet connection sell Wi-Fi passes to the people around them. A bar, a student residence or somebody with Starlink in a neighbourhood chooses the prices. The customer picks a pass on their phone and receives a code. Codes can also be printed and sold for cash.
 
-![MeNda's banner with a one-day Wi-Fi pass](/images/products/menda.jpg)
+![MeNda's banner with a one-day Wi-Fi pass](/images/products/menda.jpg){:width="960" height="504" fetchpriority="high"}
 
 ## The problem
 

@@ -15,7 +15,7 @@ Cet article est un avant-goût. ProfKam n'est pas encore ouvert au public, mais 
 
 ProfKam aide les enseignants du secondaire au Cameroun à préparer leurs épreuves. L'enseignant coche les leçons déjà vues en classe, compare quelques propositions, puis imprime le sujet et son corrigé.
 
-![Le haut d'une épreuve de physique produite par ProfKam](/images/products/profkam.jpg)
+![Le haut d'une épreuve de physique produite par ProfKam](/images/products/profkam.jpg){:width="910" height="478" fetchpriority="high"}
 
 ## Le problème
 

@@ -2,12 +2,12 @@
 title: Welcome to my blog
 published: true
 published_date: 2019-03-17 12:00:00
-blurb: A beginning to a new and hopefully long journey.
+blurb: Why I built my own blog with Elixir and Phoenix, how it turns markdown files into pages, and what I plan to write about.
 language: en
 tags: elixir, css
 -----
 
-Welcome once more, I'm very excited on this new challenge awaiting me, but it's something I always dreamed of: blogging. I've been blogging here [franckstifler.blogspot.com](https://www.franckstifler.blogpot.com), but I decided to build a new blog by myself and put in the efforts to maintain a community.
+Welcome once more, I'm very excited on this new challenge awaiting me, but it's something I always dreamed of: blogging. I've been blogging here [franckstifler.blogspot.com](https://franckstifler.blogspot.com), but I decided to build a new blog by myself and put in the efforts to maintain a community.
 
 ## Development
 I build this blog using Elixir and Phoenix, that we will talk so much about on this blog, inspired by other great people works: [jackmarchant.com](https://www.jackmarchant.com).

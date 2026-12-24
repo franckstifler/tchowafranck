@@ -12,7 +12,7 @@ Hi all,
 
 [Scolaka](https://scolaka.com) is a platform for secondary schools in Cameroon. It covers roll call, marks, report cards, timetables, discipline and fees, in French and in English. It is in its pilot phase for the 2026-2027 school year, and free during that time.
 
-![The vice-principal's page in Scolaka, showing how far each teacher is with their marks](/images/products/scolaka.jpg)
+![The vice-principal's page in Scolaka, showing how far each teacher is with their marks](/images/products/scolaka.jpg){:width="960" height="504" fetchpriority="high"}
 
 *The names and marks in these screenshots come from a demo school. They are not real people.*
 
@@ -24,7 +24,7 @@ If one teacher is late, the whole class waits. And the vice-principal often find
 
 In Scolaka, each person does their part once and the next person finds it ready. The teacher calls the roll and enters the marks on a phone. The vice-principal sees who is late, class by class. The principal holds the council, then prints the report cards.
 
-![A class's results in Scolaka, with averages and ranks](/images/posts/scolaka-results.jpg)
+![A class's results in Scolaka, with averages and ranks](/images/posts/scolaka-results.jpg){:width="960" height="504" loading="lazy"}
 
 ## What it does
 

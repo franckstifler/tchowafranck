@@ -12,7 +12,7 @@ Bonjour à tous,
 
 [Scolaka](https://scolaka.com) est une plateforme pour les lycées et collèges du Cameroun. Elle couvre l'appel, les notes, les bulletins, les emplois du temps, la discipline et les frais, en français et en anglais. Elle est en phase pilote pour l'année 2026-2027, et gratuite pendant cette période.
 
-![La page du censeur dans Scolaka, avec l'avancement de la saisie de chaque enseignant](/images/products/scolaka.jpg)
+![La page du censeur dans Scolaka, avec l'avancement de la saisie de chaque enseignant](/images/products/scolaka.jpg){:width="960" height="504" fetchpriority="high"}
 
 *Les noms et les notes de ces captures viennent d'un établissement de démonstration. Ce ne sont pas de vraies personnes.*
 
@@ -24,7 +24,7 @@ Si un seul enseignant est en retard, toute la classe attend. Et le censeur l'app
 
 Dans Scolaka, chacun fait sa part une fois et la personne suivante la trouve prête. L'enseignant fait l'appel et saisit les notes sur son téléphone. Le censeur voit qui est en retard, classe par classe. Le proviseur tient le conseil, puis imprime les bulletins.
 
-![Les résultats d'une classe dans Scolaka, avec les moyennes et les rangs](/images/posts/scolaka-results.jpg)
+![Les résultats d'une classe dans Scolaka, avec les moyennes et les rangs](/images/posts/scolaka-results.jpg){:width="960" height="504" loading="lazy"}
 
 ## Ce que fait Scolaka
 

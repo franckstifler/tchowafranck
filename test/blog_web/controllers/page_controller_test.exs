@@ -171,6 +171,56 @@ defmodule BlogWeb.PageControllerTest do
     assert conn |> get("/posts/nope") |> html_response(404) =~ "Article not found"
   end
 
+  test "an article links its language versions for search engines", %{conn: conn} do
+    insert_post!(slug: "hello", language: "en", translation_key: "greeting")
+    insert_post!(slug: "bonjour", language: "fr", translation_key: "greeting")
+
+    page = conn |> get("/posts/bonjour") |> html_response(200) |> LazyHTML.from_document()
+    links = LazyHTML.query(page, "link[hreflang]")
+
+    assert Enum.zip(LazyHTML.attribute(links, "hreflang"), LazyHTML.attribute(links, "href")) == [
+             {"en", BlogWeb.Endpoint.url() <> "/posts/hello"},
+             {"fr", BlogWeb.Endpoint.url() <> "/posts/bonjour"},
+             {"x-default", BlogWeb.Endpoint.url() <> "/posts/hello"}
+           ]
+  end
+
+  test "an article describes itself in structured data", %{conn: conn} do
+    insert_post!(
+      slug: "structured",
+      title: "A </script> title",
+      content: ~s(<p><img alt="A photo" src="/images/products/menda.jpg"></p>)
+    )
+
+    json =
+      conn
+      |> get("/posts/structured")
+      |> html_response(200)
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("script[type='application/ld+json']")
+      |> LazyHTML.text()
+      |> Jason.decode!()
+
+    assert %{"@type" => "BlogPosting", "headline" => "A </script> title"} = json
+    assert json["datePublished"] == "2026-05-19T12:00:00Z"
+    assert json["author"]["name"] == "Franck Tchowa"
+    assert json["image"] == BlogWeb.Endpoint.url() <> "/images/products/menda.jpg"
+  end
+
+  test "drafts and unknown tags stay out of search engines", %{conn: conn} do
+    insert_post!(slug: "draft", published: false)
+
+    assert conn |> get("/posts/draft") |> html_response(200) =~ "noindex, nofollow"
+    assert conn |> get("/tags/nothing-here") |> html_response(404) =~ "Tag not found"
+  end
+
+  test "the blog's other addresses redirect to the main one", %{conn: conn} do
+    conn = get(%{conn | host: "francktchowa.lesnumeriquessarl.com"}, "/posts/hello?a=1")
+
+    assert conn.status == 301
+    assert get_resp_header(conn, "location") == [BlogWeb.Endpoint.url() <> "/posts/hello?a=1"]
+  end
+
   defp insert_post!(attrs) do
     defaults = %{
       title: "Post #{System.unique_integer([:positive])}",

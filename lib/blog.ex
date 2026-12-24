@@ -60,7 +60,7 @@ defmodule Blog do
     query =
       from p in Post,
         join: t in assoc(p, :tags),
-        where: t.name == ^tag,
+        where: t.name == ^tag and p.published == true,
         preload: [:tags],
         order_by: [desc: :published_date]
 

@@ -73,7 +73,15 @@ GET  /robots.txt           dynamic robots.txt (points to the sitemap)
 
 The root layout builds the title, description, canonical and Open Graph tags. Actions can
 assign `page_title`, `page_description`, `page_language` and `page_type`; the defaults are
-in `BlogWeb.Layouts`. The preview image is `priv/static/images/share.png`.
+in `BlogWeb.Layouts`. The preview image is an article's first image, else
+`priv/static/images/share.png`.
+
+`BlogWeb.SEO` builds the language links (`hreflang`) and the structured data (JSON-LD), passed
+as `page_alternates` and `page_json_ld`. `page_robots` keeps drafts, 404s and tags with a single
+article out of search engines. Give images in articles their size:
+`![Alt](/images/x.jpg){:width="960" height="504"}`.
+
+`BlogWeb.Plugs.CanonicalHost` redirects the blog's other addresses to `PHX_HOST`.
 
 ## RSS / sitemap / robots conventions
 

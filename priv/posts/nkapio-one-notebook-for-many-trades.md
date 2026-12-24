@@ -14,7 +14,7 @@ I have written about Nkapio before, but always from the inside: [why we moved to
 
 [Nkapio](https://nkapio.com) is management software for small and medium businesses in Cameroon. It is a team product, and I lead its rewrite.
 
-![Nkapio's weekly appointment calendar, with demo data](/images/products/nkapio.jpg)
+![Nkapio's weekly appointment calendar, with demo data](/images/products/nkapio.jpg){:width="960" height="504" fetchpriority="high"}
 
 ## The problem
 

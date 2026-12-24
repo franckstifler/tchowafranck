@@ -15,7 +15,7 @@ J'ai déjà parlé de Nkapio, mais toujours de l'intérieur : [pourquoi nous som
 
 [Nkapio](https://nkapio.com) est un logiciel de gestion pour les petites et moyennes entreprises au Cameroun. C'est un produit d'équipe, dont je dirige la réécriture.
 
-![Le calendrier hebdomadaire de Nkapio, avec des données de démonstration](/images/products/nkapio.jpg)
+![Le calendrier hebdomadaire de Nkapio, avec des données de démonstration](/images/products/nkapio.jpg){:width="960" height="504" fetchpriority="high"}
 
 ## Le problème
 

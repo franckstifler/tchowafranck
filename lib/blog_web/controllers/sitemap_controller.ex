@@ -5,10 +5,13 @@ defmodule BlogWeb.SitemapController do
     posts = Blog.get_all_posts()
 
     tags =
-      posts
-      |> Enum.flat_map(& &1.tags)
-      |> Enum.map(& &1.name)
-      |> Enum.uniq()
+      for {post, _translations} <- Blog.group_translations(posts), tag <- post.tags do
+        tag.name
+      end
+      |> Enum.frequencies()
+      # Lists of one article are not meant for search engines (see PageController.tag/2).
+      |> Enum.filter(fn {_name, count} -> count > 1 end)
+      |> Enum.map(fn {name, _count} -> name end)
       |> Enum.sort()
 
     translations =

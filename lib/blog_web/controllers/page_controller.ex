@@ -2,12 +2,15 @@ defmodule BlogWeb.PageController do
   use BlogWeb, :controller
 
   def home(conn, _params) do
-    render(conn, :home, posts: Blog.group_translations(Blog.get_all_posts()))
+    render(conn, :home,
+      posts: Blog.group_translations(Blog.get_all_posts()),
+      page_json_ld: BlogWeb.SEO.website()
+    )
   end
 
   def show(conn, %{"slug" => slug}) do
     case Blog.get_post_by_slug(slug) do
-      nil -> post_not_found(conn)
+      nil -> not_found(conn, "Article not found")
       post -> render_post(conn, post, Blog.change_comment())
     end
   end
@@ -19,18 +22,27 @@ defmodule BlogWeb.PageController do
       |> put_flash(:info, BlogWeb.PageHTML.post_text(post.language).sent)
       |> redirect(to: ~p"/posts/#{post.slug}" <> "#comments")
     else
-      nil -> post_not_found(conn)
+      nil -> not_found(conn, "Article not found")
       {:error, changeset} -> render_post(conn, Blog.get_post_by_slug(slug), changeset)
     end
   end
 
   def tag(conn, %{"tag" => tag}) do
-    render(conn, :tag,
-      posts: Blog.group_translations(Blog.get_posts_by_tag(tag)),
-      tag: tag,
-      page_title: "Articles about #{tag}",
-      page_description: "Articles by Franck Tchowa about #{tag}."
-    )
+    case Blog.group_translations(Blog.get_posts_by_tag(tag)) do
+      [] ->
+        not_found(conn, "Tag not found")
+
+      posts ->
+        render(conn, :tag,
+          posts: posts,
+          tag: tag,
+          page_title: "Articles about #{tag}",
+          page_description:
+            "Articles by Franck Tchowa about #{tag}: lessons from building software in Cameroon.",
+          # A list of one article repeats that article: search engines get the article only.
+          page_robots: if(length(posts) == 1, do: "noindex, follow")
+        )
+    end
   end
 
   def products(conn, _) do
@@ -43,6 +55,7 @@ defmodule BlogWeb.PageController do
 
   def about(conn, _) do
     render(conn, :about,
+      page_json_ld: BlogWeb.SEO.profile(),
       page_title: "About",
       page_description:
         "Franck Tchowa is a full stack developer and computer science teacher in Yaoundé, specialised in Elixir, Phoenix and Ash."
@@ -56,10 +69,10 @@ defmodule BlogWeb.PageController do
     )
   end
 
-  defp post_not_found(conn) do
+  defp not_found(conn, title) do
     conn
     |> put_status(:not_found)
-    |> render(:not_found, page_title: "Article not found")
+    |> render(:not_found, page_title: title, page_robots: "noindex, follow")
   end
 
   defp render_post(conn, post, comment_changeset) do
@@ -69,15 +82,20 @@ defmodule BlogWeb.PageController do
         posts -> posts
       end
 
+    translations = Blog.get_translations_for_post(post)
+
     render(conn, :show,
       post: post,
       comment_form: Phoenix.Component.to_form(comment_changeset),
       related_posts: related_posts,
-      translations: Blog.get_translations_for_post(post),
+      translations: translations,
       page_title: post.title,
       page_description: post.blurb,
       page_language: post.language,
-      page_type: "article"
+      page_type: "article",
+      page_alternates: BlogWeb.SEO.alternates(post, translations),
+      page_robots: unless(post.published, do: "noindex, nofollow"),
+      page_json_ld: BlogWeb.SEO.article(post)
     )
   end
 end
