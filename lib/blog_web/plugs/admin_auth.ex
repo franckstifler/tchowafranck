@@ -20,6 +20,11 @@ defmodule BlogWeb.Plugs.AdminAuth do
       conn
       |> put_resp_header("cache-control", "no-store")
       |> Plug.BasicAuth.basic_auth(username: admin[:username], password: admin[:password])
+      |> remember()
     end
   end
+
+  # Lets BlogWeb.Plugs.MetricsPlug leave the admin's own visits out. It opens nothing.
+  defp remember(%{halted: true} = conn), do: conn
+  defp remember(conn), do: put_session(conn, :admin, true)
 end

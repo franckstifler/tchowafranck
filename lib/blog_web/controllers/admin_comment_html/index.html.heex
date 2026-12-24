@@ -1,5 +1,6 @@
 <Layouts.app flash={@flash}>
-  <section class="post admin-comments">
+  <section class="post admin">
+    <.admin_nav current={:comments} />
     <h1>Comments</h1>
     <div :if={@flash["info"]} class="alert alert-info" role="status">{@flash["info"]}</div>
 

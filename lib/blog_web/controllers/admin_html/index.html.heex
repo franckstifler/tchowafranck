@@ -1,0 +1,105 @@
+<Layouts.app flash={@flash}>
+  <section class="post admin">
+    <.admin_nav current={:overview} />
+    <h1>Overview</h1>
+
+    <nav class="admin-periods" aria-label="Period">
+      <a
+        :for={period <- @periods}
+        href={~p"/admin?#{[days: period]}"}
+        aria-current={period == @days && "true"}
+      >
+        {period} days
+      </a>
+    </nav>
+
+    <dl class="stats">
+      <div>
+        <dt>Page views</dt>
+        <dd>{number(@report.total)}</dd>
+        <dd class="stat-note">{change(@report, @days)}</dd>
+      </div>
+      <div>
+        <dt>English articles</dt>
+        <dd>{language_views(@articles, "en")}</dd>
+        <dd class="stat-note">views</dd>
+      </div>
+      <div>
+        <dt>French articles</dt>
+        <dd>{language_views(@articles, "fr")}</dd>
+        <dd class="stat-note">views</dd>
+      </div>
+      <div>
+        <dt>Comments waiting</dt>
+        <dd>{@waiting}</dd>
+        <dd class="stat-note"><a href={~p"/admin/comments"}>Review comments</a></dd>
+      </div>
+    </dl>
+
+    <h2>Page views per day</h2>
+    <.views_chart by_day={@report.by_day} />
+    <details class="views-table">
+      <summary>Show the numbers</summary>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Views</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr :for={{date, views} <- Enum.reverse(@report.by_day)}>
+            <td>{day(date)}</td>
+            <td>{number(views)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+
+    <h2>Most read articles</h2>
+    <p :if={@articles == []} class="comments-empty">No article views in this period.</p>
+    <table :if={@articles != []}>
+      <thead>
+        <tr>
+          <th scope="col">Article</th>
+          <th scope="col">Views</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr :for={{post, views} <- Enum.take(@articles, 10)}>
+          <td>
+            <a href={~p"/posts/#{post.slug}"}>{post.title}</a>
+            <small>{language_label(post.language)}</small>
+          </td>
+          <td>{number(views)}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Other pages</h2>
+    <p :if={@others == []} class="comments-empty">No views in this period.</p>
+    <table :if={@others != []}>
+      <thead>
+        <tr>
+          <th scope="col">Page</th>
+          <th scope="col">Views</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr :for={{path, views} <- Enum.take(@others, 10)}>
+          <td><a href={path}>{page_name(path)}</a></td>
+          <td>{number(views)}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Drafts ({length(@drafts)})</h2>
+    <p :if={@drafts == []} class="comments-empty">Every article is published.</p>
+    <ul :if={@drafts != []} class="admin-drafts">
+      <li :for={post <- @drafts}>
+        <a href={~p"/posts/#{post.slug}"}>{post.title}</a>
+        <small>{language_label(post.language)}</small>
+      </li>
+    </ul>
+  </section>
+</Layouts.app>

@@ -309,17 +309,110 @@ time { color: var(--soft); font-size: 15px; }
 
 .button:hover, .comment-form button:hover { border-color: var(--plum-link); background: var(--plum-link); }
 
-/* Reviewing comments */
+/* Admin */
 
-.admin-comments h1 { margin-bottom: 24px; }
+.admin h1 { margin-bottom: 24px; }
 
-.admin-comments h2 { margin: 40px 0 12px; color: var(--plum); font-size: 22px; }
+.admin h2 { margin: 40px 0 12px; color: var(--plum); font-size: 22px; }
 
 .comment header a, .comment-source a { color: var(--plum-link); text-decoration: underline; text-underline-offset: 3px; }
 
 .comment .comment-source { margin-top: 8px; white-space: normal; color: var(--soft); font-size: 15px; }
 
 .comment-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+.admin-nav, .admin-periods { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+.admin-nav { margin-bottom: 20px; }
+
+.admin-nav a, .admin-periods a { padding: 4px 0; color: var(--plum-link); }
+
+.admin-nav a:hover, .admin-periods a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.admin-nav [aria-current], .admin-periods [aria-current] {
+  border-bottom: 2px solid var(--plum);
+  color: var(--plum);
+  font-weight: 700;
+}
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 28px 0 0; }
+
+.stats dt { font-size: 15px; }
+
+.stats dd { margin: 0; color: var(--plum); font-size: 34px; font-weight: 700; line-height: 1.25; }
+
+.stats .stat-note { color: var(--soft); font-size: 15px; font-weight: 400; }
+
+.stats a, .admin td a, .admin-drafts a { color: var(--plum-link); text-decoration: underline; text-underline-offset: 3px; }
+
+.views-chart { margin: 24px 0 0; }
+
+.views-plot { position: relative; height: 200px; margin-left: 44px; }
+
+.views-tick {
+  position: absolute;
+  right: 0;
+  left: -44px;
+  height: 0;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.views-columns { position: absolute; inset: 0; display: flex; }
+
+.views-day { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-width: 0; padding: 0 1px; }
+
+.views-bar { width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; background: var(--plum-link); }
+
+.views-day:hover .views-bar { background: var(--plum); }
+
+.views-tip {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 0;
+  display: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.views-day-late .views-tip { right: 0; left: auto; }
+
+.views-day:hover .views-tip { display: block; }
+
+.views-date {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  color: var(--soft);
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.views-table { margin-top: 44px; }
+
+.views-table summary { color: var(--plum-link); cursor: pointer; }
+
+.admin table { width: 100%; border-collapse: collapse; }
+
+.admin th, .admin td { padding: 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+
+.admin th { color: var(--soft); font-size: 15px; font-weight: 400; }
+
+.admin th:last-child, .admin td:last-child { padding-left: 20px; text-align: right; }
+
+.admin small { color: var(--soft); font-size: 14px; }
+
+.admin-drafts { padding: 0; list-style: none; }
+
+.admin-drafts li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
 
 .button-quiet, .button-danger { background: #fff; color: var(--plum); }
 
@@ -342,6 +435,8 @@ time { color: var(--soft); font-size: 15px; }
 .related a { font-size: 19px; font-weight: 700; }
 
 @media (max-width: 860px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; padding-bottom: 48px; }
   .band { grid-template-columns: 1fr; padding-top: 40px; }
   .band > h1, .band > h2 { margin-bottom: 18px; }

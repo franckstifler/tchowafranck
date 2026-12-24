@@ -13,6 +13,10 @@ defmodule Blog do
     Repo.all(query)
   end
 
+  def list_drafts() do
+    Repo.all(from p in Post, where: p.published == false, order_by: [desc: :published_date])
+  end
+
   def get_posts_by_language(language) do
     query =
       from p in Post,

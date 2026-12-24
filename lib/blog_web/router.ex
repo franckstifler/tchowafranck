@@ -8,6 +8,9 @@ defmodule BlogWeb.Router do
     plug :put_root_layout, html: {BlogWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+  end
+
+  pipeline :count_views do
     plug BlogWeb.Plugs.MetricsPlug
   end
 
@@ -16,7 +19,7 @@ defmodule BlogWeb.Router do
   end
 
   scope "/", BlogWeb do
-    pipe_through :browser
+    pipe_through [:browser, :count_views]
 
     get "/", PageController, :home
     get "/posts/:slug", PageController, :show
@@ -36,6 +39,7 @@ defmodule BlogWeb.Router do
   scope "/admin", BlogWeb do
     pipe_through [:browser, BlogWeb.Plugs.AdminAuth]
 
+    get "/", AdminController, :index
     get "/comments", AdminCommentController, :index
     post "/comments/:id/approve", AdminCommentController, :approve
     post "/comments/:id/hide", AdminCommentController, :hide

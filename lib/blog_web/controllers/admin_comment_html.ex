@@ -1,6 +1,7 @@
 defmodule BlogWeb.AdminCommentHTML do
   use BlogWeb, :html
 
+  import BlogWeb.AdminHTML, only: [admin_nav: 1]
   import BlogWeb.PageHTML, only: [format_date: 1]
 
   embed_templates "admin_comment_html/*"
