@@ -1,5 +1,13 @@
 /* Site styles. Bundled by esbuild through assets/js/app.js. */
 
+/* Schibsted Grotesk, SIL Open Font License 1.1 (openfontlicense.org). Latin characters, all weights. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
+}
+
 :root {
   --plum: #46204f;
   --plum-link: #83389a;

@@ -49,10 +49,12 @@
       title="Franck Tchowa — French"
       href={~p"/feed/fr"}
     />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href={~p"/fonts/schibsted-grotesk.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
     <script :if={assigns[:page_json_ld]} type="application/ld+json">
