@@ -113,16 +113,35 @@ defmodule BlogWeb.PageControllerTest do
     assert conn |> get("/tags/elixir") |> html_response(200) =~ "/posts/tagged"
   end
 
-  test "articles invite readers to write, in the article's language", %{conn: conn} do
-    insert_post!(slug: "english", title: "Q & A")
-    insert_post!(slug: "french", language: "fr")
+  test "an invalid comment shows the article again with an error", %{conn: conn} do
+    post = insert_post!(slug: "commented")
 
-    english = conn |> get("/posts/english") |> html_response(200) |> LazyHTML.from_document()
+    conn =
+      post(conn, "/posts/commented/comments", %{
+        "comment" => %{"post_id" => post.id, "author" => "", "email" => "", "content" => ""}
+      })
 
-    assert english |> LazyHTML.query(".reply a") |> LazyHTML.attribute("href") ==
-             ["mailto:francktchowa@gmail.com?subject=Q%20%26%20A"]
+    assert html_response(conn, 200) =~ "Your comment was not sent"
+  end
 
-    assert conn |> get("/posts/french") |> html_response(200) =~ "Écrivez-moi"
+  test "a visitor cannot approve their own comment", %{conn: conn} do
+    post = insert_post!(slug: "moderated")
+
+    post(conn, "/posts/moderated/comments", %{
+      "comment" => %{
+        "post_id" => post.id,
+        "author" => "Visitor",
+        "email" => "visitor@example.com",
+        "content" => "Buy my things",
+        "approved" => "true"
+      }
+    })
+
+    assert [comment] = Blog.list_unapproved_comments()
+    refute conn |> get("/posts/moderated") |> html_response(200) =~ "Buy my things"
+
+    assert {:ok, _} = Blog.approve_comment(comment.id)
+    assert conn |> get("/posts/moderated") |> html_response(200) =~ "Buy my things"
   end
 
   test "an unknown article address shows a not found page", %{conn: conn} do

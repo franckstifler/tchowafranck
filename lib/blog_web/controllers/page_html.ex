@@ -90,23 +90,6 @@ defmodule BlogWeb.PageHTML do
 
   def products, do: @products
 
-  def contact_email, do: "francktchowa@gmail.com"
-
-  @doc "The invitation to write under an article, in the article's language."
-  def reply_text("fr") do
-    %{
-      heading: "Une question ou une remarque ?",
-      invitation: "Écrivez-moi, je serai content de vous lire :"
-    }
-  end
-
-  def reply_text(_) do
-    %{
-      heading: "A question or a thought?",
-      invitation: "Write to me, I would be glad to hear from you:"
-    }
-  end
-
   @doc "Lists articles, each with links to its translations. Titles sit under the page's heading."
   attr :posts, :list, required: true, doc: "`{post, translations}` tuples"
 

@@ -18,14 +18,34 @@
     </div>
   </article>
 
-  <section class="reply" lang={@post.language}>
-    <h2>{reply_text(@post.language).heading}</h2>
-    <p>
-      {reply_text(@post.language).invitation}
-      <a href={"mailto:#{contact_email()}?subject=#{URI.encode(@post.title, &URI.char_unreserved?/1)}"}>
-        {contact_email()}
-      </a>
-    </p>
+  <section class="comments">
+    <h2>Comments</h2>
+
+    <div :if={@flash["info"]} class="alert alert-info" role="status">{@flash["info"]}</div>
+    <div :if={@flash["error"]} class="alert alert-error" role="alert">{@flash["error"]}</div>
+
+    <p :if={@post.comments == []}>No comments yet. Be the first to comment!</p>
+    <div :for={comment <- @post.comments} class="comment">
+      <strong>{comment.author}</strong>
+      <time datetime={NaiveDateTime.to_iso8601(comment.inserted_at)}>
+        {format_date(comment.inserted_at)}
+      </time>
+      <p>{comment.content}</p>
+    </div>
+
+    <form class="comment-form" action={~p"/posts/#{@post.slug}/comments"} method="post">
+      <h3>Leave a comment</h3>
+      <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+      <input type="hidden" name="comment[post_id]" value={@post.id} />
+      <label>
+        Name <input type="text" name="comment[author]" autocomplete="name" required />
+      </label>
+      <label>
+        Email <input type="email" name="comment[email]" autocomplete="email" required />
+      </label>
+      <label>Comment <textarea name="comment[content]" rows="4" required></textarea></label>
+      <button type="submit">Send comment</button>
+    </form>
   </section>
 
   <section class="related">

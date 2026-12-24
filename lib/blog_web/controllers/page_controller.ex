@@ -13,21 +13,25 @@ defmodule BlogWeb.PageController do
         |> render(:not_found, page_title: "Article not found")
 
       post ->
-        related_posts =
-          case Blog.get_related_posts(post, 3) do
-            [] -> Blog.get_latest_posts(3)
-            posts -> posts
-          end
+        render_post(conn, post)
+    end
+  end
 
-        render(conn, :show,
-          post: post,
-          related_posts: related_posts,
-          translations: Blog.get_translations_for_post(post),
-          page_title: post.title,
-          page_description: post.blurb,
-          page_language: post.language,
-          page_type: "article"
-        )
+  def create_comment(conn, %{"comment" => %{"post_id" => post_id} = comment_params}) do
+    case Blog.create_comment(comment_params) do
+      {:ok, _comment} ->
+        post = Blog.Repo.get!(Blog.Post, post_id)
+
+        conn
+        |> put_flash(:info, "Comment submitted successfully! It will be visible after approval.")
+        |> redirect(to: "/posts/#{post.slug}")
+
+      {:error, _changeset} ->
+        post = Blog.get_post_by_slug(Blog.Repo.get!(Blog.Post, post_id).slug)
+
+        conn
+        |> put_flash(:error, "Your comment was not sent. Fill in your name, email and comment.")
+        |> render_post(post)
     end
   end
 
@@ -60,6 +64,24 @@ defmodule BlogWeb.PageController do
     render(conn, :contact,
       page_title: "Contact",
       page_description: "Email Franck Tchowa, or find him on GitHub, LinkedIn, X and GitLab."
+    )
+  end
+
+  defp render_post(conn, post) do
+    related_posts =
+      case Blog.get_related_posts(post, 3) do
+        [] -> Blog.get_latest_posts(3)
+        posts -> posts
+      end
+
+    render(conn, :show,
+      post: post,
+      related_posts: related_posts,
+      translations: Blog.get_translations_for_post(post),
+      page_title: post.title,
+      page_description: post.blurb,
+      page_language: post.language,
+      page_type: "article"
     )
   end
 end
