@@ -23,6 +23,23 @@ defmodule BlogTest do
     end
   end
 
+  describe "Blog.PostParser.run/0" do
+    test "loads every published post file, and a slug in the frontmatter wins over the title" do
+      results = Blog.PostParser.run()
+      for {:error, changeset} <- results, do: refute(changeset.changes.published)
+
+      posts = for {:ok, post} <- results, into: %{}, do: {post.slug, post}
+
+      accented = posts["comment-l-ia-a-tout-change-pour-les-developpeurs-au-cameroun"]
+      assert accented.title == "Comment l'IA a tout changé pour les développeurs au Cameroun"
+
+      for %{story: slug} <- BlogWeb.PageHTML.products() do
+        assert %{published: true, translation_key: key} = posts[slug]
+        assert Enum.any?(posts, fn {_, p} -> p.translation_key == key and p.language == "fr" end)
+      end
+    end
+  end
+
   describe "delete_posts_except/1" do
     test "deletes orphaned posts (including their tags) and keeps the rest" do
       keep = insert_post!(slug: "keep")

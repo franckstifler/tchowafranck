@@ -2,7 +2,7 @@
 title: Back to blogging
 published: true
 published_date: 2019-09-14 08:30:00
-blurb: I'm back after a long time of absence
+blurb: After months on my dissertation, I am writing again. A short introduction to artificial intelligence, and to natural language processing with Python.
 language: en
 tags: blog, studies, AI, NLP
 -----

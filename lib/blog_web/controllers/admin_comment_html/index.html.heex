@@ -1,0 +1,30 @@
+<Layouts.app flash={@flash}>
+  <section class="post admin">
+    <.admin_nav current={:comments} />
+    <h1>Comments</h1>
+    <div :if={@flash["info"]} class="alert alert-info" role="status">{@flash["info"]}</div>
+
+    <h2>Waiting for you ({length(@waiting)})</h2>
+    <p :if={@waiting == []} class="comments-empty">Nothing to review.</p>
+    <.comment_card :for={comment <- @waiting} comment={comment}>
+      <.action_button
+        action={~p"/admin/comments/#{comment.id}/approve"}
+        label="Approve"
+        comment={comment}
+      />
+      <.delete_button comment={comment} />
+    </.comment_card>
+
+    <h2>Visible on the blog ({length(@published)})</h2>
+    <p :if={@published == []} class="comments-empty">No visible comments yet.</p>
+    <.comment_card :for={comment <- @published} comment={comment}>
+      <.action_button
+        action={~p"/admin/comments/#{comment.id}/hide"}
+        label="Hide"
+        comment={comment}
+        class="button button-quiet"
+      />
+      <.delete_button comment={comment} />
+    </.comment_card>
+  </section>
+</Layouts.app>

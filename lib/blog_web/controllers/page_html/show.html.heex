@@ -1,104 +1,86 @@
 <Layouts.app flash={@flash}>
-  <article class="post">
-    <header>
-      <h1>{assigns.post.title}</h1>
-      <div class="tags">
-        <small>{format_date(assigns.post.published_date)}</small>
-        <%= for tag <- assigns.post.tags do %>
-          <a href={"/tags/#{tag.name}"}>{tag.name}</a>
-        <% end %>
-      </div>
-      <%= if length(assigns.translations) > 0 do %>
-        <p class="post-translations">
-          Also available in
-          <%= for {translation, index} <- Enum.with_index(assigns.translations) do %>
-            <%= if index > 0 do %>
-              ,
-            <% end %>
-            <a href={"/posts/#{translation.slug}"}>{language_label(translation.language)}</a>
-          <% end %>
-        </p>
-      <% end %>
-    </header>
-    <div>
-      {raw(assigns.post.content)}
+  <article class="post" lang={@post.language}>
+    <h1>{@post.title}</h1>
+    <div class="post-meta" lang="en">
+      <time datetime={NaiveDateTime.to_iso8601(@post.published_date)}>
+        {format_date(@post.published_date)}
+      </time>
+      <a :for={tag <- @post.tags} href={~p"/tags/#{tag.name}"}>{tag.name}</a>
+    </div>
+    <p :if={@translations != []} class="translations" lang="en">
+      Also available in
+      <a :for={translation <- @translations} href={~p"/posts/#{translation.slug}"}>
+        {language_label(translation.language)}
+      </a>
+    </p>
+    <div class="prose">
+      {raw(@post.content)}
     </div>
   </article>
 
-  <section class="comments-section">
-    <h2>Comments</h2>
+  <% text = post_text(@post.language) %>
+  <section id="comments" class="comments" lang={@post.language}>
+    <h2>{text.heading}</h2>
 
-    <%= if @flash[:info] do %>
-      <div class="alert alert-info">
-        {@flash[:info]}
+    <div :if={@flash["info"]} class="alert alert-info" role="status">{@flash["info"]}</div>
+
+    <p :if={@post.comments == []} class="comments-empty">{text.empty}</p>
+    <article :for={comment <- @post.comments} class="comment">
+      <header>
+        <strong>{comment.author}</strong>
+        <time datetime={NaiveDateTime.to_iso8601(comment.inserted_at)}>
+          {comment_date(comment.inserted_at, @post.language)}
+        </time>
+      </header>
+      <p>{comment.content}</p>
+    </article>
+
+    <form
+      class="comment-form"
+      action={~p"/posts/#{@post.slug}/comments" <> "#comment-form"}
+      method="post"
+      id="comment-form"
+    >
+      <h3>{text.form_heading}</h3>
+      <p>{text.note}</p>
+      <div :if={@comment_form.source.action} class="alert alert-error" role="alert">
+        {text.not_sent}
       </div>
-    <% end %>
-
-    <%= if @flash[:error] do %>
-      <div class="alert alert-error">
-        {@flash[:error]}
+      <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+      <div class="comment-form-row">
+        <.comment_field
+          field={@comment_form[:author]}
+          text={text}
+          autocomplete="name"
+          minlength="2"
+          maxlength="100"
+        />
+        <.comment_field
+          field={@comment_form[:email]}
+          text={text}
+          type="email"
+          autocomplete="email"
+        />
       </div>
-    <% end %>
-
-    <%= if length(assigns.post.comments) > 0 do %>
-      <div class="comments-list">
-        <%= for comment <- assigns.post.comments do %>
-          <div class="comment">
-            <div class="comment-header">
-              <strong>{comment.author}</strong>
-              <small>{format_date(comment.inserted_at)}</small>
-            </div>
-            <div class="comment-content">
-              <p>{comment.content}</p>
-            </div>
-          </div>
-        <% end %>
-      </div>
-    <% else %>
-      <p>No comments yet. Be the first to comment!</p>
-    <% end %>
-
-    <div class="comment-form">
-      <h3>Leave a Comment</h3>
-      <form action={"/posts/#{assigns.post.slug}/comments"} method="post">
-        <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
-        <input type="hidden" name="comment[post_id]" value={assigns.post.id} />
-
-        <div class="form-group">
-          <label for="comment_author">Name</label>
-          <input type="text" id="comment_author" name="comment[author]" required />
-        </div>
-
-        <div class="form-group">
-          <label for="comment_email">Email</label>
-          <input type="email" id="comment_email" name="comment[email]" required />
-        </div>
-
-        <div class="form-group">
-          <label for="comment_content">Comment</label>
-          <textarea id="comment_content" name="comment[content]" rows="4" required></textarea>
-        </div>
-
-        <button type="submit">Submit Comment</button>
-      </form>
-    </div>
+      <.comment_field
+        field={@comment_form[:content]}
+        text={text}
+        type="textarea"
+        rows="5"
+        minlength="3"
+        maxlength="1000"
+      />
+      <button type="submit">{text.send}</button>
+    </form>
   </section>
 
-  <section class="related-articles">
-    <h2>Related Articles</h2>
-    <div class="related-posts-grid">
-      <%= for related_post <- assigns.related_posts do %>
-        <div class="related-post-card">
-          <h3><a href={"/posts/#{related_post.slug}"}>{related_post.title}</a></h3>
-          <p class="post-date">{format_date(related_post.published_date)}</p>
-          <div class="post-tags">
-            <%= for tag <- related_post.tags do %>
-              <a href={"/tags/#{tag.name}"} class="tag">{tag.name}</a>
-            <% end %>
-          </div>
-          <p class="post-excerpt">{raw(String.slice(related_post.content || "", 0, 150))}...</p>
-        </div>
-      <% end %>
-    </div>
+  <section class="related">
+    <h2 lang={@post.language}>{text.related}</h2>
+    <ul>
+      <li :for={related <- @related_posts} lang={related.language}>
+        <a href={~p"/posts/#{related.slug}"}>{related.title}</a>
+        <p>{related.blurb}</p>
+      </li>
+    </ul>
   </section>
 </Layouts.app>

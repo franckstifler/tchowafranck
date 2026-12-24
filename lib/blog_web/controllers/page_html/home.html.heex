@@ -1,27 +1,69 @@
 <Layouts.app flash={@flash}>
-  <main>
-    <%= if assigns[:tag] do %>
-      <p style="font-style: oblique;">Tagged in: {assigns[:tag]}</p>
-    <% end %>
-    <%= for post <- assigns.posts do %>
-      <article class="post-listing">
-        <header>
-          <h2 class="post-listing__title">
-            <a href={"/posts/#{post.slug}"}>{post.title}</a>
-          </h2>
-          <small>{format_date(post.published_date)}</small>
-        </header>
-        <div class="post-listing__content">
-          {post.blurb}
-        </div>
-        <footer class="post-listing__footer">
-          <div class="tags">
-            <%= for tag <- post.tags do %>
-              <a href={"/tags/#{tag.name}"}>{tag.name}</a>
-            <% end %>
-          </div>
-        </footer>
-      </article>
-    <% end %>
-  </main>
+  <:hero>
+    <section class="hero">
+      <div>
+        <h1>
+          I build business software in Elixir, Phoenix and Ash, and write about what I learn doing it.
+        </h1>
+        <p>Based in Yaoundé, working remotely, open to new roles.</p>
+        <p class="hero-links">
+          <a href="mailto:francktchowa@gmail.com?subject=CV%20request">Ask for my CV</a>
+          <a href="https://github.com/franckstifler">GitHub</a>
+          <a href="https://linkedin.com/in/franck-tchowa">LinkedIn</a>
+        </p>
+      </div>
+
+      <nav class="tree" aria-label="Topics, products and open source">
+        <span class="tree-root">Franck Tchowa</span>
+        <ul>
+          <li>
+            <a href="#writing">Writing</a>
+            <ul>
+              <li><a href={~p"/tags/elixir"}>Elixir and Ash</a></li>
+              <li><a href={~p"/tags/cameroon"}>Tech in Cameroon</a></li>
+              <li><a href={~p"/tags/database"}>Databases</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href={~p"/products"}>Products</a>
+            <ul>
+              <li :for={product <- Enum.take(products(), 4)}>
+                <a href={~p"/products" <> "##{product.id}"}>{product.name}</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="https://github.com/franckstifler">Open source</a>
+            <ul>
+              <li>
+                <a href="https://github.com/ash-project/ash/pulls?q=is%3Apr+author%3Afranckstifler">
+                  ash
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ash-project/ash_json_api/pulls?q=is%3Apr+author%3Afranckstifler">
+                  ash_json_api
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </section>
+  </:hero>
+
+  <section id="writing" class="band">
+    <h2>Writing</h2>
+    <.post_list posts={@posts} />
+  </section>
+
+  <section class="band">
+    <h2>Products</h2>
+    <div class="product-list">
+      <p :for={product <- products()}>
+        <a href={~p"/products" <> "##{product.id}"}>{product.name}</a>
+        {product.tagline}
+      </p>
+    </div>
+  </section>
 </Layouts.app>

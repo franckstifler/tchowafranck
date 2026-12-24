@@ -8,6 +8,9 @@ defmodule BlogWeb.Router do
     plug :put_root_layout, html: {BlogWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+  end
+
+  pipeline :count_views do
     plug BlogWeb.Plugs.MetricsPlug
   end
 
@@ -16,13 +19,14 @@ defmodule BlogWeb.Router do
   end
 
   scope "/", BlogWeb do
-    pipe_through :browser
+    pipe_through [:browser, :count_views]
 
     get "/", PageController, :home
     get "/posts/:slug", PageController, :show
     post "/posts/:slug/comments", PageController, :create_comment
     get "/tags/:tag", PageController, :tag
 
+    get "/products", PageController, :products
     get "/about", PageController, :about
     get "/contact", PageController, :contact
 
@@ -30,6 +34,16 @@ defmodule BlogWeb.Router do
     get "/feed/:language", FeedController, :index
     get "/sitemap.xml", SitemapController, :index
     get "/robots.txt", SitemapController, :robots
+  end
+
+  scope "/admin", BlogWeb do
+    pipe_through [:browser, BlogWeb.Plugs.AdminAuth]
+
+    get "/", AdminController, :index
+    get "/comments", AdminCommentController, :index
+    post "/comments/:id/approve", AdminCommentController, :approve
+    post "/comments/:id/hide", AdminCommentController, :hide
+    post "/comments/:id/delete", AdminCommentController, :delete
   end
 
   # Other scopes may use custom stacks.

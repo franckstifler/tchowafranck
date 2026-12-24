@@ -31,24 +31,46 @@ defmodule BlogWeb.Layouts do
     default: nil,
     doc: "the current [scope](https://hexdocs.pm/phoenix/scopes.html)"
 
+  slot :hero, doc: "full-width content shown between the header and the page"
   slot :inner_block, required: true
 
   def app(assigns) do
     ~H"""
-    <header>
-      <nav>
-        <h1>Franck Tchowa</h1>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About Me</a></li>
-          <li><a href="/contact">Contact Me</a></li>
-        </ul>
+    <header class="site-header">
+      <a class="site-name" href={~p"/"}>Franck Tchowa</a>
+      <nav aria-label="Main">
+        <a href={~p"/"}>Writing</a>
+        <a href={~p"/products"}>Products</a>
+        <a href={~p"/about"}>About</a>
+        <a href={~p"/contact"}>Contact</a>
       </nav>
     </header>
 
-    <main class="container">
+    <main>
+      {render_slot(@hero)}
       {render_slot(@inner_block)}
     </main>
+
+    <footer class="site-footer">
+      <a href="https://github.com/franckstifler">GitHub</a>
+      <a href="https://linkedin.com/in/franck-tchowa">LinkedIn</a>
+      <a href={~p"/feed/en"}>RSS in English</a>
+      <a href={~p"/feed/fr"}>RSS in French</a>
+    </footer>
     """
   end
+
+  @site_title "Franck Tchowa, Elixir and Ash developer"
+  @site_description "I build business software in Elixir, Phoenix and Ash, and write about what I learn doing it."
+
+  defp page_title(%{page_title: title}), do: "#{title} | Franck Tchowa"
+  defp page_title(_assigns), do: @site_title
+
+  defp page_description(%{page_description: description}) when is_binary(description),
+    do: description
+
+  defp page_description(_assigns), do: @site_description
+
+  # Built from the path alone, so tracking parameters never reach the canonical URL.
+  defp page_url(conn), do: BlogWeb.Endpoint.url() <> conn.request_path
 end

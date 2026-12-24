@@ -13,6 +13,10 @@ defmodule Blog do
     Repo.all(query)
   end
 
+  def list_drafts() do
+    Repo.all(from p in Post, where: p.published == false, order_by: [desc: :published_date])
+  end
+
   def get_posts_by_language(language) do
     query =
       from p in Post,
@@ -60,7 +64,7 @@ defmodule Blog do
     query =
       from p in Post,
         join: t in assoc(p, :tags),
-        where: t.name == ^tag,
+        where: t.name == ^tag and p.published == true,
         preload: [:tags],
         order_by: [desc: :published_date]
 
@@ -78,6 +82,27 @@ defmodule Blog do
         order_by: [asc: :language, asc: :title]
 
     Repo.all(query)
+  end
+
+  @doc """
+  Collapses the language variants of an article into one `{post, translations}` entry,
+  keeping the order of `posts`. The English variant leads when there is one.
+  """
+  def group_translations(posts) do
+    variants =
+      posts
+      |> Enum.reject(&(&1.translation_key in [nil, ""]))
+      |> Enum.group_by(& &1.translation_key)
+
+    posts
+    |> Enum.uniq_by(fn post ->
+      if post.translation_key in [nil, ""], do: post.id, else: post.translation_key
+    end)
+    |> Enum.map(fn post ->
+      group = Map.get(variants, post.translation_key, [post])
+      lead = Enum.find(group, post, &(&1.language == "en"))
+      {lead, Enum.reject(group, &(&1.id == lead.id))}
+    end)
   end
 
   def insert_post(params) do
@@ -114,6 +139,8 @@ defmodule Blog do
     Repo.all(from t in Tag, where: t.name in ^names)
   end
 
+  def change_comment(params \\ %{}), do: Comment.changeset(%Comment{}, params)
+
   def create_comment(params) do
     %Comment{}
     |> Comment.changeset(params)
@@ -133,9 +160,19 @@ defmodule Blog do
     |> Repo.all()
   end
 
-  def approve_comment(comment_id) do
-    Repo.get!(Comment, comment_id)
-    |> Comment.changeset(%{approved: true})
+  @doc "Every comment with its post, newest first."
+  def list_comments() do
+    from(c in Comment, order_by: [desc: :inserted_at], preload: [:post]) |> Repo.all()
+  end
+
+  def approve_comment(comment_id), do: set_approved(comment_id, true)
+  def hide_comment(comment_id), do: set_approved(comment_id, false)
+  def delete_comment(comment_id), do: Comment |> Repo.get!(comment_id) |> Repo.delete()
+
+  defp set_approved(comment_id, approved) do
+    Comment
+    |> Repo.get!(comment_id)
+    |> Ecto.Changeset.change(approved: approved)
     |> Repo.update()
   end
 
@@ -146,6 +183,7 @@ defmodule Blog do
       from p in Post,
         join: t in assoc(p, :tags),
         where: t.name in ^tag_names and p.id != ^post.id and p.published == true,
+        where: p.language == ^post.language,
         preload: [:tags],
         group_by: p.id,
         order_by: [desc: fragment("COUNT(*)"), desc: :published_date],

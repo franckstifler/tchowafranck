@@ -15,6 +15,8 @@ defmodule BlogWeb.Endpoint do
     websocket: [connect_info: [session: @session_options]],
     longpoll: [connect_info: [session: @session_options]]
 
+  plug BlogWeb.Plugs.CanonicalHost
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),
@@ -24,6 +26,8 @@ defmodule BlogWeb.Endpoint do
     at: "/",
     from: :blog,
     gzip: not code_reloading?,
+    # Images in articles have no digest in their address, so they are kept for a week.
+    cache_control_for_etags: if(code_reloading?, do: "public", else: "public, max-age=604800"),
     only: BlogWeb.static_paths()
 
   # Code reloading can be explicitly enabled under the

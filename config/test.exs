@@ -30,3 +30,6 @@ config :logger, level: :warn
 
 # Initialize plugs at runtime for faster test compilation
 config :phoenix, :plug_init_mode, :runtime
+
+# Signs in to /admin/comments on this machine only.
+config :blog, :admin, username: "franck", password: "local-only"

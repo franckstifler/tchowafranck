@@ -1,38 +1,39 @@
 -----
-title: Des cybercafes a Starlink, ce que cela voulait dire etre developpeur au Cameroun
+title: Des cybercafés à Starlink, ce que cela voulait dire être développeur au Cameroun
+slug: des-cybercafes-a-starlink-ce-que-cela-voulait-dire-etre-developpeur-au-cameroun
 published: true
 published_date: 2026-05-19 12:00:00
-blurb: Entre cybercafes, connexions lentes, vieux ordinateurs et Starlink, le parcours des developpeurs camerounais raconte aussi l'evolution de notre acces a la technologie.
+blurb: Entre cybercafés, connexions lentes, vieux ordinateurs et Starlink, le parcours des développeurs camerounais raconte aussi l'evolution de notre accès à la technologie.
 language: fr
 translation_key: cybercafe-to-starlink-cameroon
 tags: cameroon, africa, software-development, nostalgia, technology
 -----
 
-Bonjour a tous,
+Bonjour à tous,
 
-J'ai recemment regarde une video d'un gars qui racontait ce que cela voulait dire regarder des animes en Afrique. C'etait drole, mais aussi tres vrai. Cela m'a rappele notre propre parcours comme developpeurs au Cameroun.
+J'ai récemment regardé une vidéo d'un gars qui racontait ce que cela voulait dire regarder des animes en Afrique. C'était drôle, mais aussi très vrai. Cela m'a rappelé notre propre parcours comme développeurs au Cameroun.
 
-Aujourd'hui, on parle de fibre optique, de 4G, de Starlink, de GitHub Copilot, de ChatGPT, de frameworks modernes, de deploiement en quelques minutes. Mais il n'y a pas si longtemps, apprendre a programmer ici voulait dire autre chose.
+Aujourd'hui, on parle de fibre optique, de 4G, de Starlink, de GitHub Copilot, de ChatGPT, de frameworks modernes, de déploiement en quelques minutes. Mais il n'y a pas si longtemps, apprendre à programmer ici voulait dire autre chose.
 
-Cela voulait dire cybercafe, cles USB pleines de virus, connexions instables, vieux ordinateurs, coupures de courant, et beaucoup de patience.
+Cela voulait dire cybercafé, clés USB pleines de virus, connexions instables, vieux ordinateurs, coupures de courant, et beaucoup de patience.
 
-## L'epoque des cybercafes
+## L'époque des cybercafés
 
-Pour beaucoup d'entre nous, Internet a commence au cybercafe.
+Pour beaucoup d'entre nous, Internet a commencé au cybercafé.
 
-On payait pour trente minutes ou une heure. Il fallait savoir exactement ce qu'on voulait chercher avant de s'asseoir, parce que chaque minute comptait. Une page pouvait prendre longtemps a charger. Telecharger un fichier etait un pari. Si la connexion tombait, c'etait fini.
+On payait pour trente minutes ou une heure. Il fallait savoir exactement ce qu'on voulait chercher avant de s'asseoir, parce que chaque minute comptait. Une page pouvait prendre longtemps à charger. Télécharger un fichier était un pari. Si la connexion tombait, c'était fini.
 
-Apprendre a programmer dans ces conditions demandait une forme de discipline forcee. On copiait des tutoriels, on sauvegardait des pages, on telechargeait des PDF, puis on rentrait travailler hors ligne.
+Apprendre à programmer dans ces conditions demandait une forme de discipline forcée. On copiait des tutoriels, on sauvegardait des pages, on téléchargeait des PDF, puis on rentrait travailler hors ligne.
 
-Stack Overflow n'etait pas toujours accessible. YouTube n'etait pas toujours utilisable. Les cours video etaient lourds. Meme installer un outil pouvait devenir une mission.
+Stack Overflow n'était pas toujours accessible. YouTube n'était pas toujours utilisable. Les cours vidéo étaient lourds. Même installer un outil pouvait devenir une mission.
 
 ## Les vieux ordinateurs
 
-Beaucoup de developpeurs ont commence sur des machines tres modestes. Des ordinateurs lents, avec peu de RAM, des batteries mortes, des claviers fatigues, et des systemes installes plusieurs fois.
+Beaucoup de développeurs ont commencé sur des machines très modestes. Des ordinateurs lents, avec peu de RAM, des batteries mortes, des claviers fatigués, et des systèmes installés plusieurs fois.
 
-On apprenait a fermer tous les programmes avant d'ouvrir un IDE. On utilisait parfois des editeurs plus legers non pas par preference philosophique, mais parce que la machine ne pouvait pas faire plus.
+On apprenait à fermer tous les programmes avant d'ouvrir un IDE. On utilisait parfois des éditeurs plus légers non pas par préférence philosophique, mais parce que la machine ne pouvait pas faire plus.
 
-Compiler un projet pouvait prendre longtemps. Lancer un navigateur avec plusieurs onglets etait deja une decision technique.
+Compiler un projet pouvait prendre longtemps. Lancer un navigateur avec plusieurs onglets était déjà une décision technique.
 
 Mais ces contraintes nous ont appris quelque chose: faire attention aux ressources, comprendre ce qui tourne, et ne pas prendre la puissance pour acquise.
 
@@ -40,39 +41,39 @@ Mais ces contraintes nous ont appris quelque chose: faire attention aux ressourc
 
 Il y avait aussi la connexion.
 
-Parfois elle marchait. Parfois non. Parfois elle marchait seulement la nuit. Parfois un telechargement de quelques centaines de megaoctets pouvait prendre toute une journee.
+Parfois elle marchait. Parfois non. Parfois elle marchait seulement la nuit. Parfois un téléchargement de quelques centaines de mégaoctets pouvait prendre toute une journée.
 
-Quand une dependance echouait pendant l'installation, on ne savait pas si le probleme venait du code, du package manager, du reseau, du proxy, ou simplement du destin.
+Quand une dépendance échouait pendant l'installation, on ne savait pas si le problème venait du code, du package manager, du réseau, du proxy, ou simplement du destin.
 
-Aujourd'hui, beaucoup de developpeurs peuvent installer un framework, regarder la documentation, ouvrir une video, discuter avec une IA, et deployer dans la meme journee. C'est enorme.
+Aujourd'hui, beaucoup de développeurs peuvent installer un framework, regarder la documentation, ouvrir une vidéo, discuter avec une IA, et déployer dans la même journée. C'est énorme.
 
 ## Ce que Starlink symbolise
 
 Starlink n'est pas seulement une connexion plus rapide. Pour beaucoup de gens, c'est le symbole d'un changement.
 
-Pendant longtemps, notre acces au savoir dependait de connexions lentes, cheres, et peu fiables. Maintenant, un developpeur dans une ville secondaire ou un village peut potentiellement avoir une connexion qui lui donne acces aux memes outils que quelqu'un a Paris, Berlin ou San Francisco.
+Pendant longtemps, notre accès au savoir dépendait de connexions lentes, chères, et peu fiables. Maintenant, un développeur dans une ville secondaire ou un village peut potentiellement avoir une connexion qui lui donne accès aux mêmes outils que quelqu'un à Paris, Berlin ou San Francisco.
 
-Cela ne resout pas tout. Le materiel coute encore cher. L'electricite reste un probleme. Les revenus ne suivent pas toujours. Mais l'ecart se reduit.
+Cela ne résout pas tout. Le matériel coûte encore cher. L'électricité reste un problème. Les revenus ne suivent pas toujours. Mais l'écart se réduit.
 
-Et quand l'acces a l'information s'ameliore, le niveau general peut monter tres vite.
+Et quand l'accès à l'information s'améliore, le niveau général peut monter très vite.
 
-## Ce que cela change pour les developpeurs camerounais
+## Ce que cela change pour les développeurs camerounais
 
-Le developpeur camerounais d'aujourd'hui n'a plus les memes excuses, mais il n'a pas non plus les memes obstacles.
+Le développeur camerounais d'aujourd'hui n'a plus les mêmes excuses, mais il n'a pas non plus les mêmes obstacles.
 
-Il peut apprendre plus vite. Il peut contribuer a des projets open source. Il peut travailler avec des equipes internationales. Il peut lancer un produit pour un marche local ou global.
+Il peut apprendre plus vite. Il peut contribuer à des projets open source. Il peut travailler avec des équipes internationales. Il peut lancer un produit pour un marché local ou global.
 
-Mais il doit aussi comprendre que la competition est devenue mondiale. Si l'acces s'ameliore pour nous, il s'ameliore aussi pour tout le monde.
+Mais il doit aussi comprendre que la compétition est devenue mondiale. Si l'accès s'améliore pour nous, il s'améliore aussi pour tout le monde.
 
-La difference se fera donc sur la discipline, la qualite, la comprehension des problemes locaux, et la capacite a livrer.
+La différence se fera donc sur la discipline, la qualité, la compréhension des problèmes locaux, et la capacité à livrer.
 
-## Derniere pensee
+## Dernière pensée
 
-Quand je repense au chemin entre les cybercafes et Starlink, je vois surtout une chose: nous avons parcouru beaucoup de chemin.
+Quand je repensé au chemin entre les cybercafés et Starlink, je vois surtout une chose: nous avons parcouru beaucoup de chemin.
 
-Ceux qui ont appris dans la difficulte ont developpe une forme de resilience. Ceux qui commencent aujourd'hui ont des outils incroyables. Le mieux serait de combiner les deux: la patience de l'ancienne generation avec la vitesse de la nouvelle.
+Ceux qui ont appris dans la difficulté ont développé une forme de résilience. Ceux qui commencent aujourd'hui ont des outils incroyables. Le mieux serait de combiner les deux: la patience de l'ancienne génération avec la vitesse de la nouvelle.
 
-Etre developpeur au Cameroun n'a jamais ete aussi possible. Ce n'est pas encore facile, mais c'est beaucoup plus ouvert qu'avant.
+Être développeur au Cameroun n'a jamais été aussi possible. Ce n'est pas encore facile, mais c'est beaucoup plus ouvert qu'avant.
 
-Et c'est deja une grande victoire.
+Et c'est déjà une grande victoire.
 

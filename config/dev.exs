@@ -85,3 +85,6 @@ config :phoenix_live_view,
 
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false
+
+# Signs in to /admin/comments on this machine only.
+config :blog, :admin, username: "franck", password: "local-only"

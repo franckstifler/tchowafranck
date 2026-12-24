@@ -1,0 +1,31 @@
+<Layouts.app flash={@flash}>
+  <div class="page">
+    <h1>Products</h1>
+    <p class="lead">
+      Nkapio is a team product, and I lead its rewrite. I design and build the others on my own, for problems I see around me in Cameroon.
+    </p>
+
+    <section :for={product <- products()} id={product.id} class="product">
+      <img
+        src={static_path(BlogWeb.Endpoint, product.image)}
+        alt={product.alt}
+        width="960"
+        height="504"
+        loading={if product != hd(products()), do: "lazy"}
+        fetchpriority={if product == hd(products()), do: "high"}
+      />
+      <div>
+        <h2>{product.name}</h2>
+        <p class="tagline">{product.tagline}</p>
+        <p>{product.description}</p>
+        <p class="stack">{product.stack}</p>
+        <p :if={product[:url]} class="translations">
+          <a href={product.url}>Visit {product.name}</a>
+        </p>
+        <p :if={product[:story]} class="translations">
+          <a href={~p"/posts/#{product.story}"}>Read how {product.name} is built</a>
+        </p>
+      </div>
+    </section>
+  </div>
+</Layouts.app>

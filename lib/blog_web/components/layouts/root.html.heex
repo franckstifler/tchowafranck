@@ -1,16 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang={assigns[:page_language] || "en"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <.live_title default="Blog" suffix="">
-      {assigns[:page_title]}
-    </.live_title>
-    <link rel="alternate" type="application/rss+xml" title="Franck Tchowa — English" href={~p"/feed/en"} />
-    <link rel="alternate" type="application/rss+xml" title="Franck Tchowa — French" href={~p"/feed/fr"} />
+    <title>{page_title(assigns)}</title>
+    <meta name="description" content={page_description(assigns)} />
+    <meta name="author" content="Franck Tchowa" />
+    <meta
+      name="robots"
+      content={assigns[:page_robots] || "index, follow, max-image-preview:large"}
+    />
+    <link :if={assigns[:page_robots] == nil} rel="canonical" href={page_url(@conn)} />
+    <link
+      :for={{language, url} <- assigns[:page_alternates] || []}
+      rel="alternate"
+      hreflang={language}
+      href={url}
+    />
+    <%!-- Fixed addresses: Plug.Static does not serve digested names for files at the root. --%>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#46204f" />
+    <meta property="og:site_name" content="Franck Tchowa" />
+    <meta property="og:type" content={assigns[:page_type] || "website"} />
+    <meta property="og:title" content={assigns[:page_title] || page_title(assigns)} />
+    <meta property="og:description" content={page_description(assigns)} />
+    <meta property="og:url" content={page_url(@conn)} />
+    <meta property="og:locale" content={BlogWeb.SEO.locale(assigns[:page_language])} />
+    <meta property="og:image" content={BlogWeb.SEO.image(assigns[:post])} />
+    <meta property="og:image:alt" content={assigns[:page_title] || page_title(assigns)} />
+    <%= if post = assigns[:post] do %>
+      <meta property="article:published_time" content={BlogWeb.SEO.iso8601(post.published_date)} />
+      <meta property="article:author" content={url(~p"/about")} />
+      <meta :for={tag <- post.tags} property="article:tag" content={tag.name} />
+    <% end %>
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Franck Tchowa — English"
+      href={~p"/feed/en"}
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Franck Tchowa — French"
+      href={~p"/feed/fr"}
+    />
+    <link
+      rel="preload"
+      href={~p"/fonts/schibsted-grotesk.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab" rel="stylesheet" />
+    <script :if={assigns[:page_json_ld]} type="application/ld+json">
+      <%= BlogWeb.SEO.json_ld(@page_json_ld) %>
+    </script>
   </head>
   <body>
     {@inner_content}
