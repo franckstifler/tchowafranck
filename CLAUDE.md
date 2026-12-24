@@ -48,10 +48,10 @@ re-runs.
 
 - `Blog` (`lib/blog.ex`) — context with all queries: `get_all_posts/0`,
   `get_posts_by_language/1`, `get_post_by_slug/1`, `get_posts_by_tag/1`,
-  `get_translations_for_post/1`, `group_translations/1`, `get_related_posts/2`, `get_latest_posts/1`, comments.
+  `get_translations_for_post/1`, `group_translations/1`, `get_related_posts/2`, `get_latest_posts/1`.
 - `Blog.Post` (`lib/blog/post.ex`) — schema: `title, content, slug, published_date,
-  published, blurb, language, translation_key`, many_to_many `:tags`, has_many `:comments`.
-- `BlogWeb.PageController` — `home`, `show`, `tag`, `products`, `about`, `contact`, `create_comment`.
+  published, blurb, language, translation_key`, many_to_many `:tags`.
+- `BlogWeb.PageController` — `home`, `show`, `tag`, `products`, `about`, `contact`.
 - `BlogWeb.Router` — routes under the `:browser` pipeline.
 
 ## Routes
@@ -59,7 +59,6 @@ re-runs.
 ```
 GET  /                     blog index
 GET  /posts/:slug          single post
-POST /posts/:slug/comments comment submission
 GET  /tags/:tag            posts by tag
 GET  /products             products, listed in BlogWeb.PageHTML
 GET  /about, /contact      static pages
