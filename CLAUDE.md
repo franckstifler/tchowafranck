@@ -76,7 +76,8 @@ GET  /robots.txt           dynamic robots.txt (points to the sitemap)
 `config/dev.exs`.
 
 `BlogWeb.Plugs.MetricsPlug` counts HTML page views per day and path in the `metrics` table, leaving
-out known bots and the signed-in admin. `Blog.Metrics.Report` reads them for `/admin`.
+out known bots and the signed-in admin. It also counts visits per site they came from in
+`referrals`; `BlogWeb.VisitSource` names the site from `utm_source` or the referrer. `Blog.Metrics.Report` reads them for `/admin`.
 
 ## Page titles and link previews
 

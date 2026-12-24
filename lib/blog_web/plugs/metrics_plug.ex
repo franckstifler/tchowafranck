@@ -1,6 +1,6 @@
 defmodule BlogWeb.Plugs.MetricsPlug do
   @moduledoc """
-  Counts page views, without keeping anything about the visitor.
+  Counts page views and the sites visits come from, without keeping anything about the visitor.
 
   Only HTML pages shown to people count: feeds, comment submissions, known bots, pages
   loaded ahead by the browser and visits by the signed-in admin are left out.
@@ -17,6 +17,7 @@ defmodule BlogWeb.Plugs.MetricsPlug do
     register_before_send(conn, fn conn ->
       if conn.status == 200 and conn.method == "GET" and html?(conn) and person?(conn) do
         Blog.Metrics.bump("/" <> Enum.join(conn.path_info, "/"))
+        if source = BlogWeb.VisitSource.name(conn), do: Blog.Metrics.bump_source(source)
       end
 
       conn

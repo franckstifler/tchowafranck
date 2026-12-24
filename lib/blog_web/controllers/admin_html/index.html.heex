@@ -76,6 +76,28 @@
       </tbody>
     </table>
 
+    <h2>Where visits come from</h2>
+    <p :if={@report.by_source == []} class="comments-empty">No visits recorded in this period.</p>
+    <table :if={@report.by_source != []}>
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col">Visits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr :for={{source, visits} <- Enum.take(@report.by_source, 15)}>
+          <td>{source}</td>
+          <td>{number(visits)}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="admin-hint">
+      Many apps don't say where a visit comes from. To recognise one, add
+      <code>?utm_source=whatsapp</code>
+      to the link you share.
+    </p>
+
     <h2>Other pages</h2>
     <p :if={@others == []} class="comments-empty">No views in this period.</p>
     <table :if={@others != []}>

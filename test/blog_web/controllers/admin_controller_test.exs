@@ -1,7 +1,7 @@
 defmodule BlogWeb.AdminControllerTest do
   use BlogWeb.ConnCase, async: false
 
-  alias Blog.Metrics.{Metric, Report}
+  alias Blog.Metrics.{Metric, Referral, Report}
 
   @browser "Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 40) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36"
 
@@ -39,9 +39,12 @@ defmodule BlogWeb.AdminControllerTest do
     )
   end
 
-  # Views waiting to be saved for a path.
-  defp counted(path) do
-    case Registry.lookup(Blog.Metrics.Registry, path) do
+  # Counts waiting to be saved.
+  defp counted(path), do: waiting({Metric, :path, path})
+  defp counted_source(source), do: waiting({Referral, :source, source})
+
+  defp waiting(key) do
+    case Registry.lookup(Blog.Metrics.Registry, key) do
       [{pid, _}] -> pid |> :sys.get_state() |> elem(1)
       [] -> 0
     end
@@ -59,11 +62,16 @@ defmodule BlogWeb.AdminControllerTest do
     record(today, "/posts/read-a-lot", 1200)
     record(today, "/posts/lu-souvent", 34)
     record(today, "/", 5)
+    Blog.Repo.insert!(%Referral{date: today, source: "LinkedIn", counter: 77})
+    Blog.Repo.insert!(%Referral{date: Date.add(today, -7), source: "Too old", counter: 1})
 
     page = conn |> sign_in() |> get("/admin?days=7") |> html_response(200)
     assert page =~ "1,239"
     assert page =~ "Read a lot"
     assert page =~ "Not ready"
+    assert page =~ "LinkedIn"
+    assert page =~ "77"
+    refute page =~ "Too old"
     assert page =~ "noindex, nofollow"
   end
 
@@ -117,5 +125,45 @@ defmodule BlogWeb.AdminControllerTest do
     assert counted("/about") == before + 1
     assert counted("/feed.xml") == 0
     assert counted("/admin") == 0
+  end
+
+  test "names where a visit comes from", %{conn: conn} do
+    source = fn path, referer ->
+      conn = Phoenix.ConnTest.build_conn(:get, path)
+      conn = if referer, do: put_req_header(conn, "referer", referer), else: conn
+      conn |> Plug.Conn.fetch_query_params() |> BlogWeb.VisitSource.name()
+    end
+
+    assert source.("/", "https://www.linkedin.com/feed/") == "LinkedIn"
+    assert source.("/", "android-app://com.linkedin.android/") == "LinkedIn"
+    assert source.("/", "https://www.google.co.uk/") == "Google"
+    assert source.("/", "https://jobs.example.org/a?private=1") == "jobs.example.org"
+    assert source.("/", "https://google.evil.example/") == "google.evil.example"
+    assert source.("/?utm_source=WhatsApp", nil) == "WhatsApp"
+    assert source.("/", nil) == "Direct or unknown"
+    assert source.("/", "not a url %%") == "Direct or unknown"
+    assert source.("/?utm_source=<script>", nil) == "Direct or unknown"
+    assert source.("/?utm_source[]=x", nil) == "Direct or unknown"
+    assert source.("/?utm_source=#{String.duplicate("a", 300)}", nil) == "Direct or unknown"
+    assert source.("/", "http://#{conn.host}/about") == nil
+  end
+
+  test "counts a visit once, not each page read", %{conn: conn} do
+    conn = put_req_header(conn, "user-agent", @browser)
+    before = counted_source("LinkedIn")
+
+    conn |> put_req_header("referer", "https://www.linkedin.com/") |> get("/about")
+    conn |> put_req_header("referer", "http://#{conn.host}/about") |> get("/contact")
+
+    assert counted_source("LinkedIn") == before + 1
+  end
+
+  test "saves counts to the day's row" do
+    key = {Referral, :source, "Saved"}
+    today = Date.utc_today()
+
+    for counter <- [2, 3], do: Blog.Metrics.Worker.terminate(:shutdown, {key, counter})
+
+    assert [%{date: ^today, source: "Saved", counter: 5}] = Blog.Repo.all(Referral)
   end
 end

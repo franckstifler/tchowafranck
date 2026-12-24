@@ -410,6 +410,8 @@ time { color: var(--soft); font-size: 15px; }
 
 .admin small { color: var(--soft); font-size: 14px; }
 
+.admin-hint { margin-top: 12px; color: var(--soft); font-size: 15px; }
+
 .admin-drafts { padding: 0; list-style: none; }
 
 .admin-drafts li { padding: 10px 0; border-bottom: 1px solid var(--rule); }

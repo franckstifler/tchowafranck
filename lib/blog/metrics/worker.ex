@@ -1,55 +1,59 @@
 defmodule Blog.Metrics.Worker do
+  @moduledoc """
+  Adds up the counts for one `{schema, field, value}` key, such as a page's path, and saves
+  them to that day's row every few seconds.
+  """
   use GenServer, restart: :temporary
 
   @registry Blog.Metrics.Registry
   @repo Blog.Repo
 
-  def start_link(path) do
-    GenServer.start_link(__MODULE__, path, name: {:via, Registry, {@registry, path}})
+  def start_link(key) do
+    GenServer.start_link(__MODULE__, key, name: {:via, Registry, {@registry, key}})
   end
 
   @impl true
-  def init(path) do
+  def init(key) do
     Process.flag(:trap_exit, true)
-    {:ok, {path, _counter = 0}}
+    {:ok, {key, _counter = 0}}
   end
 
   @impl true
-  def handle_info(:bump, {path, 0}) do
+  def handle_info(:bump, {key, 0}) do
     schedule_upsert()
-    {:noreply, {path, 1}}
+    {:noreply, {key, 1}}
   end
 
   @impl true
-  def handle_info(:bump, {path, counter}) do
-    {:noreply, {path, counter + 1}}
+  def handle_info(:bump, {key, counter}) do
+    {:noreply, {key, counter + 1}}
   end
 
   @impl true
-  def handle_info(:upsert, {path, counter}) do
-    upsert!(path, counter)
-    {:noreply, {path, 0}}
+  def handle_info(:upsert, {key, counter}) do
+    upsert!(key, counter)
+    {:noreply, {key, 0}}
   end
 
   defp schedule_upsert() do
     Process.send_after(self(), :upsert, Enum.random(10..20) * 1_000)
   end
 
-  defp upsert!(path, counter) do
+  defp upsert!({schema, field, value}, counter) do
     import Ecto.Query
 
     date = Date.utc_today()
 
-    query = from(m in Blog.Metrics.Metric, update: [inc: [counter: ^counter]])
+    query = from(m in schema, update: [inc: [counter: ^counter]])
 
     @repo.insert!(
-      %Blog.Metrics.Metric{date: date, path: path, counter: counter},
+      struct!(schema, [{field, value}, date: date, counter: counter]),
       on_conflict: query,
-      conflict_target: [:date, :path]
+      conflict_target: [:date, field]
     )
   end
 
   @impl true
-  def terminate(_, {_path, 0}), do: :ok
-  def terminate(_, {path, counter}), do: upsert!(path, counter)
+  def terminate(_, {_key, 0}), do: :ok
+  def terminate(_, {key, counter}), do: upsert!(key, counter)
 end
