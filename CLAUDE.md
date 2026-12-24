@@ -62,12 +62,17 @@ GET  /posts/:slug          single post
 POST /posts/:slug/comments comment submission
 GET  /tags/:tag            posts by tag
 GET  /products             products, listed in BlogWeb.PageHTML
+GET  /admin/comments       approve, hide or delete comments (password)
 GET  /about, /contact      static pages
 GET  /feed.xml             RSS (English, default)
 GET  /feed/:language       per-language RSS (en, fr)
 GET  /sitemap.xml          XML sitemap
 GET  /robots.txt           dynamic robots.txt (points to the sitemap)
 ```
+
+`/admin/comments` asks for `ADMIN_USERNAME` (default `franck`) and `ADMIN_PASSWORD`, and answers
+404 when no password is set (`BlogWeb.Plugs.AdminAuth`). Local credentials are in
+`config/dev.exs`.
 
 ## Page titles and link previews
 

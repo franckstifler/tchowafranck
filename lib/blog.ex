@@ -156,9 +156,19 @@ defmodule Blog do
     |> Repo.all()
   end
 
-  def approve_comment(comment_id) do
-    Repo.get!(Comment, comment_id)
-    |> Ecto.Changeset.change(approved: true)
+  @doc "Every comment with its post, newest first."
+  def list_comments() do
+    from(c in Comment, order_by: [desc: :inserted_at], preload: [:post]) |> Repo.all()
+  end
+
+  def approve_comment(comment_id), do: set_approved(comment_id, true)
+  def hide_comment(comment_id), do: set_approved(comment_id, false)
+  def delete_comment(comment_id), do: Comment |> Repo.get!(comment_id) |> Repo.delete()
+
+  defp set_approved(comment_id, approved) do
+    Comment
+    |> Repo.get!(comment_id)
+    |> Ecto.Changeset.change(approved: approved)
     |> Repo.update()
   end
 

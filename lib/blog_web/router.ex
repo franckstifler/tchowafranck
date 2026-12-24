@@ -33,6 +33,15 @@ defmodule BlogWeb.Router do
     get "/robots.txt", SitemapController, :robots
   end
 
+  scope "/admin", BlogWeb do
+    pipe_through [:browser, BlogWeb.Plugs.AdminAuth]
+
+    get "/comments", AdminCommentController, :index
+    post "/comments/:id/approve", AdminCommentController, :approve
+    post "/comments/:id/hide", AdminCommentController, :hide
+    post "/comments/:id/delete", AdminCommentController, :delete
+  end
+
   # Other scopes may use custom stacks.
   # scope "/api", BlogWeb do
   #   pipe_through :api

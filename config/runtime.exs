@@ -50,6 +50,11 @@ if config_env() == :prod do
       You can generate one by calling: mix phx.gen.secret
       """
 
+  # The page for approving comments, /admin/comments. It stays off without a password.
+  config :blog, :admin,
+    username: System.get_env("ADMIN_USERNAME") || "franck",
+    password: System.get_env("ADMIN_PASSWORD")
+
   host = System.get_env("PHX_HOST") || "example.com"
   port = String.to_integer(System.get_env("PORT") || "4000")
 

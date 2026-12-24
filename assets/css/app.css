@@ -296,9 +296,9 @@ time { color: var(--soft); font-size: 15px; }
 
 .field-error { margin-top: 4px; color: #991b1b; font-size: 15px; }
 
-.comment-form button {
+.button, .comment-form button {
   padding: 10px 20px;
-  border: 0;
+  border: 2px solid var(--plum);
   border-radius: 99px;
   background: var(--plum);
   color: #fff;
@@ -307,7 +307,27 @@ time { color: var(--soft); font-size: 15px; }
   cursor: pointer;
 }
 
-.comment-form button:hover { background: var(--plum-link); }
+.button:hover, .comment-form button:hover { border-color: var(--plum-link); background: var(--plum-link); }
+
+/* Reviewing comments */
+
+.admin-comments h1 { margin-bottom: 24px; }
+
+.admin-comments h2 { margin: 40px 0 12px; color: var(--plum); font-size: 22px; }
+
+.comment header a, .comment-source a { color: var(--plum-link); text-decoration: underline; text-underline-offset: 3px; }
+
+.comment .comment-source { margin-top: 8px; white-space: normal; color: var(--soft); font-size: 15px; }
+
+.comment-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+.button-quiet, .button-danger { background: #fff; color: var(--plum); }
+
+.button-danger { border-color: #991b1b; color: #991b1b; }
+
+.button-quiet:hover { color: #fff; }
+
+.button-danger:hover { border-color: #991b1b; background: #991b1b; color: #fff; }
 
 .alert { margin-bottom: 16px; padding: 12px 16px; border-radius: 6px; }
 
