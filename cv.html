@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Franck Tchowa – Senior Full Stack Developer</title><style>
+@page{size:A4;margin:12mm 16mm 11mm}
+:root{--ink:#1b2430;--soft:#5a6675;--accent:#0d5c56;--line:#d5dcdf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 8.9pt/1.4 "Avenir Next",Avenir,sans-serif;color:var(--ink);font-variant-ligatures:none}
+a{color:inherit;text-decoration:none}
+header{padding-bottom:4.5mm}
+h1{font-size:29pt;font-weight:500;line-height:1.05;letter-spacing:-.6pt;color:var(--accent)}
+.role{font-size:12.5pt;font-weight:500;margin:1.5mm 0 3mm}
+.contact{font-size:8.5pt;color:var(--soft);display:flex;flex-wrap:wrap;gap:0 5mm}
+section{border-top:.6pt solid var(--line);padding:3.2mm 0 3mm}
+h2{font-size:12pt;font-weight:600;color:var(--accent);margin-bottom:1.7mm;break-after:avoid}
+.row{display:grid;grid-template-columns:32mm 1fr;column-gap:4mm}
+.row+.row{margin-top:2.5mm}
+.job,.product{break-inside:avoid}
+.when{color:var(--soft);padding-top:.25mm}
+h3{font-size:10.4pt;font-weight:600;line-height:1.35}
+h3 span{margin-left:1.5mm;font-weight:400;color:var(--soft)}
+ul{list-style:none;margin-top:.8mm}
+li{padding-left:3.6mm;position:relative;margin-top:.45mm}
+li:before{content:"";position:absolute;left:0;top:1.75mm;width:1.2mm;height:1.2mm;border-radius:50%;background:var(--accent)}
+.lead{font-size:9.6pt;line-height:1.45}
+.skills .row+.row{margin-top:1mm}
+.k{font-weight:600}
+.product+.product{margin-top:2.6mm}
+.stack{color:var(--soft)}
+.intro{margin-bottom:2.8mm}
+.new{break-before:page;border-top:0;padding-top:0}
+.br{flex-basis:100%;height:0}
+</style></head><body>
+<header><h1>Franck Tchowa</h1><p class="role">Senior Full Stack Developer, Elixir and Ash</p>
+<div class="contact"><span>Yaoundé, Cameroon</span><a href="mailto:francktchowa@gmail.com">francktchowa@gmail.com</a><i class="br"></i><a href="https://linkedin.com/in/franck-tchowa">linkedin.com/in/franck-tchowa</a><a href="https://github.com/franckstifler">github.com/franckstifler</a><a href="https://francktchowa.com/">francktchowa.com</a></div></header>
+<section><h2>Profile</h2><p class="lead">Full stack developer with 9+ years of experience building web and mobile products, specialised in Elixir, Phoenix LiveView and the Ash Framework. I modernise legacy systems, make slow ones fast, and build multi-tenant business software where money and permissions have to be right. I have worked remotely since 2017, mentor other engineers, and contribute to Ash.</p></section>
+<section class="skills"><h2>Skills</h2>
+<div class="row"><p class="k">Backend</p><p>Elixir, OTP, Phoenix, LiveView, Ash Framework, Oban, Ecto, GraphQL (Absinthe), REST, Node.js, Ruby, Laravel (PHP)</p></div>
+<div class="row"><p class="k">Frontend and mobile</p><p>TypeScript, JavaScript, React, React Native, Vue.js, Nuxt, Angular, Flutter, Tailwind CSS, PWA</p></div>
+<div class="row"><p class="k">Data and design</p><p>PostgreSQL, NoSQL, multi-tenancy, double-entry ledgers, state machines, role-based access</p></div>
+<div class="row"><p class="k">Delivery</p><p>Docker, GitHub Actions, CI/CD, Caddy, Sentry, Git, automated testing, Linear, Jira</p></div></section>
+<section><h2>Experience</h2>
+<div class="row job"><p class="when">May 2025 – Present</p><div><h3>Principal Developer (contract) <span>Nkapio, business management SaaS</span></h3><ul>
+<li>Lead the v2 rewrite of a multi-tenant sales, invoicing and inventory platform, moving it from Phoenix and Vue.js to LiveView and Ash while customers kept using it.</li>
+<li>Designed the Ash domain and data model, replacing scattered permission checks and hand-written tenant filters with central policies.</li>
+<li>Built point-of-sale features: a cross-browser barcode scanner, credit sales and layaway with balance reminders, and stock tracking by serial and lot number.</li>
+<li>Introduced shared page layouts across the desktop and phone interface, French and English status labels, and an installable web app.</li></ul></div></div>
+<div class="row job"><p class="when">Nov 2023 – Apr 2025</p><div><h3>Full Stack Developer <span>Zoonect, remote</span></h3><ul>
+<li>Led the migration of a legacy Ruby application to Elixir, Ash and LiveView, reducing response times and infrastructure costs.</li>
+<li>Made database migration throughput 12x faster with batch inserts and parallel processing.</li>
+<li>Cut slow API endpoints from about 800 ms to under 100 ms with better indexes and queries.</li>
+<li>Designed the architecture of a high-traffic e-learning platform, and integrated Stripe payments and video conferencing.</li>
+<li>Mentored 2 junior engineers in Elixir, Phoenix and Ash; they shipped about 30% faster.</li></ul></div></div>
+<div class="row job"><p class="when">Aug 2021 – Jul 2023</p><div><h3>Full Stack Developer <span>Zuppler, remote</span></h3><ul>
+<li>Built web and mobile features in React and React Native, and maintained REST and GraphQL endpoints in Elixir.</li>
+<li>Delivered a real-time reporting dashboard over large NoSQL datasets.</li>
+<li>Integrated payment and delivery services, reviewed code and wrote team documentation.</li></ul></div></div>
+<div class="row job"><p class="when">Mar 2017 – Jun 2021</p><div><h3>Full Stack Developer <span>Sonoticom, remote</span></h3><ul>
+<li>Refactored legacy code into microservices to improve reliability.</li>
+<li>Developed a modular Angular single-page application and a reusable Angular Material component library.</li>
+<li>Worked directly with clients to move them to new software versions.</li></ul></div></div></section>
+<section class="new"><h2>Independent products</h2><p class="intro">Designed and built solo for the Cameroonian market since late 2025, with 9,000+ automated tests in total.</p>
+<div class="row product"><p class="when">Jan 2026 – Present</p><div><h3>Sodic <span>Delivery and cash-on-delivery management</span></h3><p>Connects delivery companies, merchants and couriers: stock, orders, courier cash, payouts and offline courier actions. Now in its pilot launch phase.</p><p class="stack">Elixir, Ash, LiveView, GraphQL, Oban, Flutter</p></div></div>
+<div class="row product"><p class="when">Apr 2026 – Present</p><div><h3>MeNda <span>Wi-Fi hotspot and ISP billing</span></h3><p>Multi-operator platform selling prepaid vouchers and recurring internet plans. Authenticates customers on MikroTik routers through RADIUS over WireGuard, with reseller commissions, usage reporting and live session control.</p><p class="stack">Elixir, Ash, LiveView, FreeRADIUS, WireGuard, Docker</p></div></div>
+<div class="row product"><p class="when">Oct 2025 – Present</p><div><h3>TeacherAssistant <span>School management</span></h3><p>Mobile-first, bilingual platform for secondary schools covering timetables, roll call, marks, official report cards, discipline and fees, modelled on the national education system.</p><p class="stack">Elixir, Ash, LiveView, PostgreSQL, Oban</p></div></div>
+<div class="row product"><p class="when">Nov 2026 – Present</p><div><h3>ProfKam <span>Exam paper generator for teachers</span></h3><p>Builds print-ready exam papers and marking guides from an exercise bank matched to each class’s syllabus and progress, with mobile money plans.</p><p class="stack">Elixir, Ash, LiveView, Typst, PostgreSQL</p></div></div>
+<div class="row product"><p class="when">Jul 2026 – Present</p><div><h3>PatronRide <span>Vehicle fleet management</span></h3><p>Tracks each taxi or rental car as its own small business, with driver contracts, payments, maintenance and a double-entry ledger. Installs on a phone and records payments offline.</p><p class="stack">Elixir, Ash, LiveView, PWA, Docker, Sentry</p></div></div>
+<div class="row product"><p class="when">Jul 2026 – Nov 2026</p><div><h3>Payment service <span>Shared mobile money API</span></h3><p>Collection and payout service with idempotent requests, signed webhooks, encrypted personal data and a double-entry ledger protected against overdrafts.</p><p class="stack">Elixir, Ash, PostgreSQL, Oban</p></div></div>
+<div class="row product"><p class="when">Dec 2025 – Present</p><div><h3>Le Poteau <span>School book marketplace</span></h3><p>Flutter app and GraphQL API for selling, exchanging and donating used school books, with live notifications in French and English.</p><p class="stack">Flutter, Riverpod, Elixir, Ash, GraphQL subscriptions</p></div></div></section>
+<section><h2>Open source, writing and earlier work</h2>
+<div class="row"><p class="k">Ash Framework</p><p>Five pull requests merged into the ash-project repositories, covering action validation, aggregate checks, JSON:API compliance and documentation. Active in the Ash Discord.</p></div>
+<div class="row"><p class="k">Technical blog</p><p>Articles on Elixir, Ash and software in Cameroon: <a href="https://francktchowa.com/">francktchowa.com</a></p></div>
+<div class="row"><p class="k">DiningChicago</p><p>Built a restaurant CMS admin and a predictive analytics tool in Phoenix and Vue.js, while maintaining the existing Ruby applications.</p></div></section>
+<section><h2>Education and certifications</h2>
+<div class="row"><p class="when">2014 – 2019</p><div><h3>Master, Fundamental Computer Science</h3><p>Higher Technical Teacher Training College</p></div></div>
+<div class="row"><p class="when">2020</p><div><p>Big Data for Development, World Bank and AIMS Cameroon</p><p>Full-Stack Web Development, Codecademy</p></div></div></section>
+<section><h2>Languages and interests</h2>
+<div class="row"><p class="k">Languages</p><p>French (native), English (professional proficiency)</p></div>
+<div class="row" style="margin-top:1mm"><p class="k">Interests</p><p>Basketball, guitar, international travel</p></div></section>
+</body></html>
