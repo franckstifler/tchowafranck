@@ -92,6 +92,8 @@ time { color: var(--soft); font-size: 15px; }
   letter-spacing: -0.015em;
 }
 
+.hero h1 + p { margin-bottom: 8px; }
+
 .hero-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; }
 
 .hero-links a { border-bottom: 2px solid var(--plum-line); }

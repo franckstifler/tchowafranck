@@ -18,7 +18,9 @@
         <h2>{product.name}</h2>
         <p class="tagline">{product.tagline}</p>
         <p>{product.description}</p>
-        <p class="stack">{product.stack}</p>
+        <p class="stack">
+          Interface: {product.interface}<br /> Backend: {product.backend}
+        </p>
         <p :if={product[:url]} class="translations">
           <a href={product.url}>Visit {product.name}</a>
         </p>

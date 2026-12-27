@@ -60,8 +60,8 @@ defmodule BlogWeb.Layouts do
     """
   end
 
-  @site_title "Franck Tchowa, Elixir and Ash developer"
-  @site_description "I build business software in Elixir, Phoenix and Ash, and write about what I learn doing it."
+  @site_title "Franck Tchowa, full stack developer"
+  @site_description "I build web and mobile products end to end, with Elixir and Ash as my specialty, and write about what I learn doing it."
 
   defp page_title(%{page_title: title}), do: "#{title} | Franck Tchowa"
   defp page_title(_assigns), do: @site_title
