@@ -92,7 +92,16 @@ defmodule BlogWeb.SEO do
         "addressLocality" => "Yaoundé",
         "addressCountry" => "CM"
       },
-      "knowsAbout" => ["Elixir", "Phoenix", "Ash Framework", "PostgreSQL"],
+      "knowsAbout" => [
+        "Elixir",
+        "Phoenix",
+        "Ash Framework",
+        "PostgreSQL",
+        "TypeScript",
+        "React",
+        "Vue.js",
+        "Flutter"
+      ],
       "sameAs" => @profiles
     }
   end
